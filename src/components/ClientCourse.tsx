@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ChevronLeft, Check, Play, Loader2, CheckCircle2 } from "lucide-react";
 import { parseVideo } from "@/lib/video";
 import { CourseCover } from "@/components/CourseCover";
+import { VideoPreview } from "@/components/VideoPreview";
 
 type Lesson = {
   id: string;
@@ -102,15 +103,7 @@ export function ClientCourse({
           <p className="mb-2 text-xs uppercase tracking-wide text-muted">Lección actual</p>
           <h2 className="mb-3 text-lg font-bold text-text">{current.title}</h2>
           {video?.embedUrl ? (
-            <div className="aspect-video w-full overflow-hidden rounded-xl border border-border bg-bg">
-              <iframe
-                src={video.embedUrl}
-                title={current.title}
-                className="h-full w-full"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              />
-            </div>
+            <VideoPreview key={current.id + ":" + current.videoUrl} url={current.videoUrl} title={current.title} />
           ) : (
             <div className="flex aspect-video w-full items-center justify-center rounded-xl border border-dashed border-border bg-bg text-sm text-muted">
               Vídeo no disponible
@@ -162,6 +155,9 @@ export function ClientCourse({
                       >
                         {isDone ? <Check size={14} /> : <Play size={12} fill="currentColor" />}
                       </span>
+                      {parseVideo(l.videoUrl).thumbnail && (
+                        <img src={parseVideo(l.videoUrl).thumbnail!} alt="" loading="lazy" className="h-10 w-[68px] shrink-0 rounded-md border border-border object-cover" />
+                      )}
                       <span className={`flex-1 ${isCurrent ? "font-semibold text-text" : ""}`}>{l.title}</span>
                     </button>
                   </li>

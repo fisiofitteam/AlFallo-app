@@ -343,6 +343,9 @@ function LessonRow({
         <div className="space-y-2">
           <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Título" className="w-full rounded-lg border border-border bg-surface px-2 py-1 text-sm" />
           <input value={videoUrl} onChange={(e) => setVideoUrl(e.target.value)} placeholder="URL YouTube/Vimeo" className="w-full rounded-lg border border-border bg-surface px-2 py-1 text-sm" />
+          {parseVideo(videoUrl).thumbnail && (
+            <img src={parseVideo(videoUrl).thumbnail!} alt="Miniatura original de YouTube" loading="lazy" className="aspect-video w-full max-w-[240px] rounded-lg border border-border object-cover" />
+          )}
           <textarea value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Descripción (opcional)" rows={2} className="w-full rounded-lg border border-border bg-surface px-2 py-1 text-sm" />
           <div className="flex justify-end gap-2">
             <button onClick={() => { setTitle(lesson.title); setVideoUrl(lesson.videoUrl); setDescription(lesson.description ?? ""); setEditing(false); }} className="rounded-lg px-3 py-1 text-xs text-muted hover:bg-surface-2">Cancelar</button>
@@ -355,7 +358,9 @@ function LessonRow({
   return (
     <li className="flex items-center justify-between gap-2 rounded-lg border border-border bg-surface-2 px-3 py-2 text-sm">
       <span className="flex min-w-0 items-center gap-2">
-        <Video size={14} className="text-primary" />
+        {parseVideo(lesson.videoUrl).thumbnail ? (
+          <img src={parseVideo(lesson.videoUrl).thumbnail!} alt="" loading="lazy" className="h-12 w-20 shrink-0 rounded-md border border-border object-cover" />
+        ) : <Video size={14} className="text-primary" />}
         <span className="truncate">{lesson.title}</span>
       </span>
       <span className="flex shrink-0 gap-1">
@@ -450,6 +455,9 @@ function AddLesson({
       />
       {videoUrl && preview.provider === "unknown" && (
         <p className="text-xs text-amber-700">⚠️ URL no reconocida como YouTube/Vimeo.</p>
+      )}
+      {preview.thumbnail && (
+        <img src={preview.thumbnail} alt="Portada original del vídeo de YouTube" loading="lazy" className="aspect-video w-full max-w-[260px] rounded-xl border border-border object-cover" />
       )}
       <textarea
         value={description}

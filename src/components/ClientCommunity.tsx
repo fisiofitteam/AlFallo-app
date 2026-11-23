@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { ImageUpload } from "@/components/ImageUpload";
 import { parseVideo } from "@/lib/video";
+import { VideoPreview } from "@/components/VideoPreview";
 
 type Post = {
   id: string;
@@ -133,28 +134,14 @@ function PostCard({
         ) : null}
       </header>
 
-      {/* Hero visual del post: la imagen (o thumbnail del vídeo) actúa como
-          miniatura y como preview principal al scrollear el feed. Si es un
-          vídeo embebible lo pintamos directamente para que se pueda reproducir
-          sin abrir nada. */}
-      {thumb ? (
-        isVideoEmbed ? (
-          <div className="aspect-video w-full overflow-hidden border-y border-border bg-black">
-            <iframe
-              src={videoInfo!.embedUrl ?? undefined}
-              title="video"
-              className="h-full w-full"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-              allowFullScreen
-            />
-          </div>
-        ) : (
-          <img
-            src={thumb}
-            alt=""
-            className="aspect-[4/3] w-full border-y border-border object-cover"
-          />
-        )
+      {/* Miniatura original YouTube visible inmediatamente. Solo cargamos el
+          reproductor cuando alguien pulsa Play; Vimeo mantiene su iframe. */}
+      {isVideoEmbed && post.videoUrl ? (
+        <div className="border-y border-border">
+          <VideoPreview key={post.videoUrl} url={post.videoUrl} title={post.title ?? "Vídeo de Comunidad"} />
+        </div>
+      ) : thumb ? (
+        <img src={thumb} alt={post.title ?? "Imagen de Comunidad"} loading="lazy" className="aspect-[4/3] w-full border-y border-border object-cover" />
       ) : null}
 
       <div className="p-4 pt-3">

@@ -322,7 +322,7 @@ function PostForm({
   const [pinned, setPinned] = useState(initial?.pinned ?? false);
 
   const videoInfo = videoUrl ? parseVideo(videoUrl) : null;
-  const videoOk = !videoUrl || videoInfo?.provider != null;
+  const videoOk = !videoUrl || (videoInfo?.provider !== "unknown" && videoInfo?.provider != null);
 
   return (
     <div className="card space-y-2">
@@ -343,8 +343,11 @@ function PostForm({
         {videoUrl && !videoOk && (
           <p className="text-[11px] text-red-600 mt-1">No reconozco esa URL. Usa un enlace de YouTube o Vimeo.</p>
         )}
-        {videoInfo?.provider && (
+        {videoInfo?.provider && videoInfo.provider !== "unknown" && (
           <p className="text-[11px] text-emerald-700 mt-1">✓ Vídeo de {videoInfo.provider === "youtube" ? "YouTube" : "Vimeo"} detectado.</p>
+        )}
+        {videoInfo?.thumbnail && (
+          <img src={videoInfo.thumbnail} alt="Portada original de YouTube" loading="lazy" className="mt-2 aspect-video w-full max-w-[320px] rounded-xl border border-neutral-200 object-cover" />
         )}
       </div>
       <label className="flex items-center gap-2 text-sm cursor-pointer">

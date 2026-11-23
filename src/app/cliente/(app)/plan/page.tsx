@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, UtensilsCrossed, LayoutList, CalendarDays } from "lucide-react";
+import { ArrowLeft, UtensilsCrossed, LayoutList, CalendarDays, Download } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedClient } from "@/lib/client-session";
 import { optionLabel } from "@/lib/clients";
@@ -155,7 +155,16 @@ export default async function ClientPlanPage({
       >
         <ArrowLeft size={14} /> Mis planes
       </Link>
-      <h1 className="text-2xl font-bold">{plan.name}</h1>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h1 className="text-2xl font-bold">{plan.name}</h1>
+        <a
+          href={`/api/cliente/plans/${encodeURIComponent(plan.id)}/pdf`}
+          download={`AlFallo-Plan-${plan.id}.pdf`}
+          className="inline-flex items-center gap-2 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-fg transition hover:opacity-90"
+        >
+          <Download size={16} /> Descargar dieta en PDF
+        </a>
+      </div>
       {plan.description ? (
         <p className="mt-1 text-sm text-muted">{plan.description}</p>
       ) : null}

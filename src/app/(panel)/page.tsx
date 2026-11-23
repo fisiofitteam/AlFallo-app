@@ -10,6 +10,7 @@ import { OneOffTasksCard, type OneOffCardItem } from "@/components/OneOffTasksCa
 import { weekStartFor } from "@/lib/weekly-tasks";
 import { activeInstanceFor, shortDueLabel, todayInMadrid } from "@/lib/oneoff-tasks";
 import { PanelTabs, type PanelTab } from "@/components/panel/PanelTabs";
+import { TabFormularios } from "@/components/panel/TabFormularios";
 import { TabMetricasEquipo } from "@/components/panel/TabMetricasEquipo";
 import { TabPlaceholder } from "@/components/panel/TabPlaceholder";
 import { PanelKpiRow } from "@/components/panel/PanelKpiRow";
@@ -29,7 +30,7 @@ export const dynamic = "force-dynamic";
 // no aparece aquí porque no tiene tareas operativas: las gestiona desde /tareas.
 const WEEKLY_TASKS_VIEWERS = ["nutricionista", "head_coach"];
 
-const VALID_TABS = new Set<PanelTab>(["tareas", "metricas", "ventas"]);
+const VALID_TABS = new Set<PanelTab>(["tareas", "metricas", "ventas", "formularios"]);
 const VALID_PERIODS = new Set<PeriodPreset>(["mensual", "trimestral", "anual", "custom"]);
 
 export default async function DashboardPage({
@@ -47,13 +48,15 @@ export default async function DashboardPage({
     day: "numeric",
     month: "long",
   });
-  const kpis = await getPanelKpis(today);
+  const kpis = await getPanelKpis(today, prof);
 
   const rawTab = searchParams?.tab;
   const aliased = rawTab ? TAB_ALIASES[rawTab] : undefined;
-  const tab: PanelTab =
+  const requestedTab: PanelTab =
     aliased ??
     (rawTab && VALID_TABS.has(rawTab as PanelTab) ? (rawTab as PanelTab) : "tareas");
+  const canSeeForms = CLIENT_ACCESS_ROLES.includes(prof.role);
+  const tab: PanelTab = requestedTab === "formularios" && !canSeeForms ? "tareas" : requestedTab;
   const rawPeriod = searchParams?.period;
   const period: PeriodPreset =
     rawPeriod && VALID_PERIODS.has(rawPeriod as PeriodPreset) ? (rawPeriod as PeriodPreset) : "mensual";
@@ -76,10 +79,11 @@ export default async function DashboardPage({
 
       <PanelKpiRow kpis={kpis} />
 
-      <PanelTabs active={tab} />
+      <PanelTabs active={tab} showFormularios={canSeeForms} />
 
       {tab === "tareas" ? <TareasTabContent prof={prof} /> : null}
       {tab === "metricas" ? <TabMetricasEquipo period={period} /> : null}
+      {tab === "formularios" && canSeeForms ? <TabFormularios professional={prof} /> : null}
       {tab === "ventas" ? (
         <TabPlaceholder
           title="Ventas"

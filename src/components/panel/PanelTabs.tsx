@@ -1,18 +1,19 @@
 import Link from "next/link";
-import { ClipboardCheck, BarChart3, Wallet, type LucideIcon } from "lucide-react";
+import { ClipboardCheck, BarChart3, Wallet, FileText, type LucideIcon } from "lucide-react";
 
-export type PanelTab = "tareas" | "metricas" | "ventas";
+export type PanelTab = "tareas" | "metricas" | "ventas" | "formularios";
 
 const TABS: Array<{ key: PanelTab; label: string; icon: LucideIcon }> = [
   { key: "tareas", label: "Tareas", icon: ClipboardCheck },
   { key: "metricas", label: "Métricas equipo y programa", icon: BarChart3 },
   { key: "ventas", label: "Ventas", icon: Wallet },
+  { key: "formularios", label: "Formularios", icon: FileText },
 ];
 
-export function PanelTabs({ active }: { active: PanelTab }) {
+export function PanelTabs({ active, showFormularios = false }: { active: PanelTab; showFormularios?: boolean }) {
   return (
     <nav className="mb-5 flex flex-wrap gap-1 border-b border-border">
-      {TABS.map((t) => {
+      {TABS.filter((t) => t.key !== "formularios" || showFormularios).map((t) => {
         const Icon = t.icon;
         const isActive = active === t.key;
         const href = t.key === "tareas" ? "/" : `/?tab=${t.key}`;
