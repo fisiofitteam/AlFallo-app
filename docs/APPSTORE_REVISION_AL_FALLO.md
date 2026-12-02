@@ -28,7 +28,7 @@
 
 ## Titularidad legal de la privacidad: aplicación actualizada en diciembre 2026
 
-El titular ha indicado expresamente que debe constar como responsable **Ales Faus Sánchez**. Se creó la política pública canónica de la **aplicación Al Fallo** en `https://al-fallo-app.vercel.app/politica-de-privacidad` y se actualizaron sus enlaces desde login, Mi cuenta, cabecera del atleta y GASOLINA. Contacto de privacidad: `fisiofitteam@fisiofitteam.com`, dirección de trabajo conocida del titular.
+El titular ha indicado expresamente que debe constar como responsable **Ales Faus Sánchez**. Se creó la política pública canónica de la **aplicación Al Fallo** en `https://alfallonutrition.vercel.app/politica-de-privacidad` y se actualizaron sus enlaces desde login, Mi cuenta, cabecera del atleta y GASOLINA. Contacto de privacidad: `fisiofitteam@fisiofitteam.com`, dirección de trabajo conocida del titular.
 
 La política distingue el tratamiento de datos reales de Al Fallo (Vercel/Neon, Vercel Blob, IA mediante Anthropic, seguimiento nutricional, comunidad y derechos) del texto **desactualizado** de `https://alfallonutrition.com/politica-de-privacidad/`, que identifica a Jess e incluye proveedores de un sistema Premium antiguo (Supabase, OpenAI/Avo, OneSignal, n8n), no representativo de la aplicación actual.
 
@@ -68,3 +68,7 @@ No se ha publicado una declaración de privacidad completa en App Store Connect 
 - Apple, [Offering account deletion](https://developer.apple.com/help/app-review/guideline-reference/5-1-1-account-deletion/).
 - Apple, [App Privacy in App Store Connect](https://developer.apple.com/help/app-store-connect/manage-app-information/manage-app-privacy).
 - [RGPD (UE) 2016/679, artículo 12](https://eur-lex.europa.eu/eli/reg/2016/679/).
+
+## Actualización del 2 de diciembre de 2026: dominio y datos fiscales
+
+Se ha vinculado y verificado `alfallonutrition.vercel.app` al proyecto Vercel `al-fallo-app` (sin compra). El responsable ha proporcionado el NIF **20455201J** y el domicilio fiscal **C/ Doña Liduvina Martínez, 20, 46821 Chella (Valencia), España** para los documentos legales. Se muestran en la política canónica y en el nuevo aviso legal. El contrato de futuros atletas pasa a la versión `2026-12-v3`, manteniendo los snapshots de aceptaciones anteriores. La web externa `alfallonutrition.com` queda sin cambios y no se utiliza para la privacidad de la aplicación; no existe acceso de edición a su alojamiento.

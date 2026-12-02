@@ -4,6 +4,10 @@ export const AL_FALLO_LEGAL = {
   tradeName: "Al Fallo Nutrition / Al Fallo Performance",
   privacyContact: "fisiofitteam@fisiofitteam.com",
   privacyPath: "/politica-de-privacidad",
-  privacyUrl: "https://al-fallo-app.vercel.app/politica-de-privacidad",
+  privacyUrl: "https://alfallonutrition.vercel.app/politica-de-privacidad",
+  publicBaseUrl: "https://alfallonutrition.vercel.app",
+  legalNoticePath: "/aviso-legal",
+  taxId: "20455201J",
+  fiscalAddress: "C/ Doña Liduvina Martínez, 20, 46821 Chella (Valencia), España",
   version: "2026-12-02",
 } as const;

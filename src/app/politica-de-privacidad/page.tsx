@@ -25,10 +25,11 @@ export default function AlFalloPrivacyPolicy() {
         <div><p className="flex items-center gap-2 text-[11px] font-bold uppercase tracking-widest text-[#ff91c6]"><ShieldCheck size={16}/> Protección de datos</p>
         <h1 className="mt-1 text-3xl font-black tracking-tight sm:text-4xl">Política de privacidad</h1></div>
       </div>
-      <p className="mt-6 text-sm leading-7 text-[#d3bacc]">Última actualización: 2 de diciembre de 2026. Esta política describe el tratamiento de información en la aplicación Al Fallo Nutrition y los recursos interactivos que funcionan en <strong>al-fallo-app.vercel.app</strong>. El servicio comercial puede disponer de otros sitios y herramientas, cuya información de privacidad debe mantenerse coherente con este documento.</p>
+      <p className="mt-6 text-sm leading-7 text-[#d3bacc]">Última actualización: 2 de diciembre de 2026. Esta política describe el tratamiento de información en la aplicación Al Fallo Nutrition y los recursos interactivos publicados en <strong>alfallonutrition.vercel.app</strong>, incluidos los accesos que todavía utilizan el dominio técnico anterior. La web corporativa externa puede disponer de información legal propia que debe mantenerse coherente con este documento.</p>
       <div className="mt-8 space-y-6 rounded-[26px] border border-[#75465f] bg-[#2b1a2e] p-6 sm:p-9">
         <Section title="1. Responsable del tratamiento y contacto">
           <p>El responsable del tratamiento es <strong>{AL_FALLO_LEGAL.controllerName}</strong>, profesional autónomo y titular del servicio {AL_FALLO_LEGAL.tradeName}.</p>
+          <p>NIF del titular: <strong>{AL_FALLO_LEGAL.taxId}</strong>. Domicilio fiscal y postal: <strong>{AL_FALLO_LEGAL.fiscalAddress}</strong>.</p>
           <p>Contacto para ejercer derechos y realizar consultas sobre el uso de datos personales: <a className="font-semibold text-[#ffacd3] underline" href={mail}>{AL_FALLO_LEGAL.privacyContact}</a>. Las consultas comerciales y de nutrición pueden atenderse también por los canales habituales del equipo, sin cambiar la identidad del responsable.</p>
         </Section>
         <Section title="2. Qué datos personales tratamos">
@@ -71,6 +72,7 @@ export default function AlFalloPrivacyPolicy() {
         </Section>
       </div>
       <p className="mt-6 text-center text-xs text-[#bda9ba]">Al Fallo Nutrition · Responsable: {AL_FALLO_LEGAL.controllerName} · <a href={mail} className="underline">{AL_FALLO_LEGAL.privacyContact}</a></p>
+      <p className="mt-3 text-center text-xs text-[#bda9ba]">Consulta nuestro <Link href={AL_FALLO_LEGAL.legalNoticePath} className="underline">aviso legal</Link>.</p>
     </article>
   </main>;
 }

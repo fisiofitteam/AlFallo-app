@@ -79,7 +79,7 @@ export default async function ClientLoginPage({
           Tus datos y tu privacidad son importantes.
           <a href="/politica-de-privacidad" className="ml-1 font-semibold text-primary underline underline-offset-2">
             Consulta nuestra política de privacidad
-          </a>.
+          </a> y nuestro <a href="/aviso-legal" className="font-semibold text-primary underline underline-offset-2">aviso legal</a>.
         </p>
       </div>
     </main>

@@ -28,7 +28,7 @@ export default async function AccountPage() {
         <h2 className="font-bold">Tus datos y derechos</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">Puedes pedir acceso, corrección o supresión de tus datos. La información nutricional se trata con medidas de confidencialidad. Si tienes dudas, contacta con el responsable del servicio.</p>
         <p className="mt-2 text-sm text-muted">Responsable: <strong>{AL_FALLO_LEGAL.controllerName}</strong>. Contacto de privacidad: <a href={`mailto:${AL_FALLO_LEGAL.privacyContact}`} className="font-semibold text-primary underline">{AL_FALLO_LEGAL.privacyContact}</a>.</p>
-        <a className="mt-3 inline-block text-sm font-semibold text-primary underline" href="/politica-de-privacidad">Política de privacidad de Al Fallo</a>
+        <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-primary underline"><a href="/politica-de-privacidad">Política de privacidad</a><a href="/aviso-legal">Aviso legal</a></div>
       </section>
       <section className="rounded-2xl border border-border bg-surface p-5 space-y-3">
         <h2 className="font-bold">Personas bloqueadas en Comunidad</h2>

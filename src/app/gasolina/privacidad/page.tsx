@@ -59,7 +59,7 @@ export default function PrivacyPage() {
           Consulta la
           <Link href={AL_FALLO_LEGAL.privacyPath} className="ml-1 underline">
             política de privacidad general de la aplicación Al Fallo Nutrition
-          </Link>.
+          </Link> y el <Link href={AL_FALLO_LEGAL.legalNoticePath} className="underline">aviso legal</Link>.
         </p>
         <Link href="/gasolina" className="mt-7 inline-block text-sm font-bold text-[#ff9ac9] underline">← Volver al test</Link>
       </div>
