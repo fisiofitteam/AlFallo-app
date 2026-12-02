@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogOut, ShieldCheck } from "lucide-react";
+import { LogOut, ShieldCheck, UserRoundCog } from "lucide-react";
 import { requireOnboardedClient } from "@/lib/client-session";
 import { ClientTabBar } from "@/components/cliente/ClientTabBar";
 import { NativeClientEnhancements } from "@/components/cliente/NativeClientEnhancements";
@@ -28,6 +28,7 @@ export default async function ClientAppLayout({ children }: { children: React.Re
             </div>
           </Link>
           <div className="flex items-center gap-1">
+            <Link href="/cliente/cuenta" aria-label="Mi cuenta y privacidad" title="Mi cuenta y privacidad" className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-primary"><UserRoundCog size={18}/></Link>
             <a
               href="https://alfallonutrition.com/politica-de-privacidad/"
               target="_blank" rel="noopener noreferrer"

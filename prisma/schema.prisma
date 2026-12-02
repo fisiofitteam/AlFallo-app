@@ -166,6 +166,8 @@ model Client {
   communityComments  CommunityComment[]         @relation("FeedCommentAuthorClient")
   communityReactions CommunityReaction[]        @relation("FeedReactionAuthorClient")
   communityProgress  CommunityLessonProgress[]
+  communityBlocksMade     CommunityBlock[] @relation("CommunityBlocker")
+  communityBlocksReceived CommunityBlock[] @relation("CommunityBlocked")
 
   programAssignments ProgramAssignment[]
 
@@ -1310,6 +1312,53 @@ model CommunityLessonProgress {
 
   @@unique([lessonId, clientId])
   @@index([clientId])
+}
+
+// Solicitud iniciada desde Ajustes del atleta. No ejecuta un borrado
+// automático antes de revisar los datos sujetos a conservación legal.
+model ClientDeletionRequest {
+  id          String   @id @default(cuid())
+  clientId    String   @unique
+  status      String   @default("pending") // pending | processing | completed | cancelled
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  processedAt DateTime?
+  processedBy String?
+  resolution  String?
+
+  @@index([status, createdAt])
+}
+
+// Denuncias de contenidos. Conservar IDs aunque el contenido se elimine.
+model CommunityReport {
+  id               String   @id @default(cuid())
+  reporterClientId String
+  targetType       String   // post | comment
+  postId           String
+  commentId        String?
+  reason           String
+  details          String?
+  status           String   @default("pending") // pending | resolved
+  createdAt        DateTime @default(now())
+  reviewedAt       DateTime?
+  reviewedById     String?
+  resolution       String?
+
+  @@index([status, createdAt])
+  @@index([postId])
+  @@index([reporterClientId])
+}
+
+model CommunityBlock {
+  blockerClientId String
+  blockedClientId String
+  createdAt       DateTime @default(now())
+
+  blocker Client @relation("CommunityBlocker", fields: [blockerClientId], references: [id], onDelete: Cascade)
+  blocked Client @relation("CommunityBlocked", fields: [blockedClientId], references: [id], onDelete: Cascade)
+
+  @@id([blockerClientId, blockedClientId])
+  @@index([blockedClientId])
 }
 
 // Post del muro. Autoría doble (uno de los dos campos, nunca ambos).

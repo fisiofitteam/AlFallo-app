@@ -10,9 +10,14 @@ export default async function ClientComunidadPage() {
 
   // Cursos se cargan ahora en /cliente/recursos (otra pestaña). Aquí solo
   // necesitamos el feed inicial y las reacciones del cliente.
+  const { hiddenCommunityClientIds } = await import("@/lib/community-safety");
+  const blockedIds = await hiddenCommunityClientIds(me.id);
   const [posts, myReactions] = await Promise.all([
     prisma.communityFeedPost.findMany({
-      where: { published: true },
+      where: { OR: [
+        { published: true, OR: [{ authorClientId: null }, { authorClientId: { notIn: blockedIds } }] },
+        { published: false, authorClientId: me.id },
+      ] },
       orderBy: [{ pinned: "desc" }, { createdAt: "desc" }],
       take: 50,
       include: {
@@ -42,12 +47,14 @@ export default async function ClientComunidadPage() {
     imageUrl: p.imageUrl,
     videoUrl: p.videoUrl,
     pinned: p.pinned,
+    published: p.published,
     createdAt: p.createdAt.toISOString(),
     authorName: p.authorProfessional?.fullName ?? p.authorClient?.fullName ?? "Anónimo",
     authorImageUrl: p.authorProfessional?.imageUrl ?? p.authorClient?.imageUrl ?? null,
     isTeam: !!p.authorProfessionalId,
     teamRole: p.authorProfessional?.role ?? null,
     isMine: p.authorClientId === me.id,
+    authorClientId: p.authorClientId,
     comments: p._count.comments,
     reactions: p._count.reactions,
     liked: likedPostIds.has(p.id),
@@ -57,6 +64,7 @@ export default async function ClientComunidadPage() {
     <ClientCommunity
       me={{ id: me.id, fullName: me.fullName }}
       initialPosts={postsPayload}
+      initialBlockedIds={blockedIds}
     />
   );
 }

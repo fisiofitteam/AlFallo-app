@@ -4,7 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import {
   Heart, MessageCircle, Send, X, BadgeCheck,
-  Loader2, Pin,
+  Loader2, Pin, Flag, UserX, ShieldAlert,
 } from "lucide-react";
 import { ImageUpload } from "@/components/ImageUpload";
 import { parseVideo } from "@/lib/video";
@@ -12,11 +12,13 @@ import { VideoPreview } from "@/components/VideoPreview";
 
 type Post = {
   id: string;
+  authorClientId: string | null;
   title: string | null;
   body: string;
   imageUrl: string | null;
   videoUrl: string | null;
   pinned: boolean;
+  published: boolean;
   createdAt: string;
   authorName: string;
   authorImageUrl: string | null;
@@ -30,6 +32,7 @@ type Post = {
 
 type Comment = {
   id: string;
+  authorClientId: string | null;
   body: string;
   createdAt: string;
   authorName: string;
@@ -99,12 +102,14 @@ function TeamBadge({ role }: { role: string | null }) {
 }
 
 function PostCard({
-  post, onLike, onDelete, onOpenComments, deleting,
+  post, onLike, onDelete, onOpenComments, onReport, onBlock, deleting,
 }: {
   post: Post;
   onLike: () => void;
   onDelete: () => void;
   onOpenComments: () => void;
+  onReport: () => void;
+  onBlock: () => void;
   deleting: boolean;
 }) {
   const videoInfo = post.videoUrl ? parseVideo(post.videoUrl) : null;
@@ -121,7 +126,10 @@ function PostCard({
           </p>
           <p className="text-xs text-muted">{timeAgo(post.createdAt)}</p>
         </div>
+        {!post.published && <span className="rounded-full border border-amber-400/40 bg-amber-500/10 px-2 py-1 text-[10px] font-semibold text-amber-500">Pendiente de aprobación</span>}
         {post.pinned ? <Pin size={14} className="mt-1 text-primary" /> : null}
+        {!post.isMine && <button type="button" onClick={onReport} aria-label="Denunciar publicación" title="Denunciar publicación" className="rounded-md p-1 text-muted hover:bg-surface-2 hover:text-primary"><Flag size={16}/></button>}
+        {!post.isMine && post.authorClientId && <button type="button" onClick={onBlock} aria-label="Bloquear atleta" title="Bloquear atleta" className="rounded-md p-1 text-muted hover:bg-surface-2 hover:text-primary"><UserX size={16}/></button>}
         {post.isMine ? (
           <button
             onClick={onDelete}
@@ -148,7 +156,7 @@ function PostCard({
         {post.title ? <h3 className="mb-1 text-base font-bold text-text">{post.title}</h3> : null}
         <p className="whitespace-pre-wrap text-sm leading-relaxed text-text">{post.body}</p>
       </div>
-      <footer className="flex gap-1 border-t border-border px-4 py-3">
+      {post.published && <footer className="flex gap-1 border-t border-border px-4 py-3">
         <button
           onClick={onLike}
           className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition ${
@@ -165,18 +173,21 @@ function PostCard({
           <MessageCircle size={16} />
           {post.comments}
         </button>
-      </footer>
+      </footer>}
     </article>
   );
 }
 
 function CommentsSheet({
-  postId, meName, onClose, onCountChange,
+  postId, meName, onClose, onCountChange, onReport, onBlock, meId,
 }: {
   postId: string;
   meName: string;
   onClose: () => void;
   onCountChange: (n: number) => void;
+  onReport: (commentId: string) => void;
+  onBlock: (clientId: string) => void;
+  meId: string;
 }) {
   const [comments, setComments] = useState<Comment[] | null>(null);
   const [body, setBody] = useState("");
@@ -241,6 +252,10 @@ function CommentsSheet({
                     <span className="ml-2 font-normal text-muted">{timeAgo(c.createdAt)}</span>
                   </p>
                   <p className="mt-0.5 whitespace-pre-wrap text-sm text-text">{c.body}</p>
+                  {c.authorClientId !== meId && <div className="mt-2 flex gap-3 text-xs text-muted">
+                    <button type="button" onClick={() => onReport(c.id)} className="inline-flex items-center gap-1 hover:text-primary"><Flag size={12}/> Denunciar</button>
+                    {c.authorClientId && <button type="button" onClick={() => onBlock(c.authorClientId!)} className="inline-flex items-center gap-1 hover:text-primary"><UserX size={12}/> Bloquear</button>}
+                  </div>}
                 </div>
               </div>
             ))
@@ -276,10 +291,11 @@ function CommentsSheet({
 }
 
 function ComposerCard({
-  meName,
+  meName, meId,
   onPosted,
 }: {
   meName: string;
+  meId: string;
   onPosted: (p: Post) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -306,8 +322,10 @@ function ComposerCard({
         imageUrl: created.imageUrl ?? null,
         videoUrl: created.videoUrl ?? null,
         pinned: !!created.pinned,
+        published: created.published !== false,
         createdAt: typeof created.createdAt === "string" ? created.createdAt : new Date(created.createdAt).toISOString(),
         authorName: created.authorClient?.fullName ?? meName,
+        authorClientId: meId,
         authorImageUrl: created.authorClient?.imageUrl ?? null,
         isTeam: false,
         teamRole: null,
@@ -383,14 +401,29 @@ function ComposerCard({
 
 export function ClientCommunity({
   me,
-  initialPosts,
+  initialPosts, initialBlockedIds = [],
 }: {
   me: { id: string; fullName: string };
   initialPosts: Post[];
+  initialBlockedIds?: string[];
 }) {
   const [posts, setPosts] = useState<Post[]>(initialPosts);
   const [commentsFor, setCommentsFor] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [blockedIds, setBlockedIds] = useState(initialBlockedIds);
+  const [reportTarget, setReportTarget] = useState<{ targetType: "post" | "comment"; postId: string; commentId?: string } | null>(null);
+  const [safetyMessage, setSafetyMessage] = useState("");
+
+  async function blockClient(clientId: string) {
+    if (!clientId || !confirm("¿Bloquear a este atleta? Dejarás de ver sus publicaciones y comentarios, y no podréis interactuar en Comunidad.")) return;
+    try {
+      await api("/api/cliente/community/blocks", "POST", { clientId });
+      setBlockedIds((old) => [...new Set([...old, clientId])]);
+      setPosts((old) => old.filter((p) => p.authorClientId !== clientId));
+      setCommentsFor(null);
+      setSafetyMessage("Atleta bloqueado. Ya no verás sus publicaciones ni comentarios.");
+    } catch (e) { setSafetyMessage(e instanceof Error ? e.message : "No se pudo bloquear."); }
+  }
 
   async function toggleLike(post: Post) {
     // Optimistic UI: el endpoint ya devuelve el estado real.
@@ -432,16 +465,21 @@ export function ClientCommunity({
   return (
     <div className="pb-10">
       <h1 className="mb-1 text-2xl font-extrabold text-text">Comunidad</h1>
-      <p className="mb-4 text-sm text-muted">
+      {safetyMessage && <p role="status" className="mb-3 rounded-xl border border-primary/30 bg-surface px-3 py-2 text-sm text-text">{safetyMessage}</p>}
+      <p className="mb-2 text-sm text-muted">
         El muro del equipo y los atletas. Los cursos están ahora en{" "}
         <Link href="/cliente/recursos" className="font-medium text-primary hover:underline">
           Recursos
         </Link>
         .
       </p>
+      <p className="mb-4 text-xs leading-relaxed text-muted">
+        Si ves contenido inapropiado, utiliza el icono de denuncia en la publicación o comentario.
+        También puedes bloquear atletas. Contacto del equipo: <a href="mailto:Jessmoya@alfallonutrition.com" className="font-semibold text-primary underline">Al Fallo Nutrition</a>.
+      </p>
 
       <div className="space-y-3">
-        <ComposerCard meName={me.fullName} onPosted={(p) => setPosts((prev) => [p, ...prev])} />
+        <ComposerCard meName={me.fullName} meId={me.id} onPosted={(p) => {setPosts((prev) => [p, ...prev]);if(!p.published)setSafetyMessage("Tu publicación con foto está pendiente de revisión antes de mostrarse a los demás atletas.");}} />
         {posts.length === 0 ? (
           <div className="rounded-2xl border border-dashed border-border bg-surface/50 p-8 text-center text-sm text-muted">
             Aún no hay publicaciones. ¡Empieza la conversación!
@@ -453,6 +491,8 @@ export function ClientCommunity({
               post={p}
               onLike={() => toggleLike(p)}
               onDelete={() => deletePost(p)}
+              onReport={() => setReportTarget({targetType:"post",postId:p.id})}
+              onBlock={() => p.authorClientId && void blockClient(p.authorClientId)}
               onOpenComments={() => setCommentsFor(p.id)}
               deleting={deletingId === p.id}
             />
@@ -465,12 +505,60 @@ export function ClientCommunity({
           postId={commentsFor}
           meName={me.fullName}
           onClose={() => setCommentsFor(null)}
+          onReport={(commentId) => setReportTarget({targetType:"comment",postId:commentsFor,commentId})}
+          onBlock={(clientId) => void blockClient(clientId)}
+          meId={me.id}
           onCountChange={(n) =>
             setPosts((prev) => prev.map((p) => (p.id === commentsFor ? { ...p, comments: n } : p)))
           }
         />
       ) : null}
+      {reportTarget && <ReportCommunityContent
+        target={reportTarget}
+        onClose={() => setReportTarget(null)}
+        onSubmitted={() => {setReportTarget(null);setSafetyMessage("Denuncia enviada al equipo de moderación. Gracias por ayudarnos a cuidar la Comunidad.");}}
+      />}
     </div>
   );
 }
 
+
+function ReportCommunityContent({ target, onClose, onSubmitted }: {
+  target: { targetType: "post" | "comment"; postId: string; commentId?: string };
+  onClose: () => void; onSubmitted: () => void;
+}) {
+  const [reason, setReason] = useState("acoso");
+  const [details, setDetails] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);setError("");
+    try {
+      await api("/api/cliente/community/reports", "POST", { ...target, reason, details });
+      onSubmitted();
+    } catch (e) { setError(e instanceof Error ? e.message : "No se pudo enviar la denuncia."); }
+    finally {setBusy(false);}
+  }
+  return <div className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 p-5" onClick={onClose}>
+    <form onSubmit={submit} onClick={(e)=>e.stopPropagation()} className="w-full max-w-sm space-y-4 rounded-2xl border border-border bg-surface p-5">
+      <div className="flex items-center justify-between"><h2 className="flex items-center gap-2 text-lg font-bold"><ShieldAlert size={19} className="text-primary"/> Denunciar contenido</h2>
+        <button type="button" onClick={onClose} aria-label="Cerrar denuncia"><X size={18}/></button></div>
+      <p className="text-sm text-muted">Tu denuncia será revisada por moderación. No se comunicará tu identidad a la persona denunciada.</p>
+      <label className="block text-sm font-medium">Motivo
+        <select value={reason} onChange={(e)=>setReason(e.target.value)} className="mt-2 w-full rounded-xl border border-border bg-bg px-3 py-3 text-sm">
+          <option value="acoso">Acoso o comportamiento abusivo</option>
+          <option value="contenido_inapropiado">Contenido inapropiado</option>
+          <option value="spam">Spam</option>
+          <option value="informacion_engañosa">Información engañosa</option>
+          <option value="otro">Otro</option>
+        </select>
+      </label>
+      <label className="block text-sm font-medium">Detalles (opcional)
+        <textarea value={details} maxLength={500} onChange={e=>setDetails(e.target.value)} rows={3} className="mt-2 w-full rounded-xl border border-border bg-bg px-3 py-2 text-sm" placeholder="Describe el motivo sin incluir datos sensibles innecesarios"/>
+      </label>
+      {error && <p role="alert" className="text-sm text-red-500">{error}</p>}
+      <button type="submit" disabled={busy} className="w-full rounded-xl bg-primary px-4 py-3 text-sm font-bold text-primary-fg disabled:opacity-50">{busy?"Enviando...":"Enviar denuncia"}</button>
+    </form>
+  </div>;
+}

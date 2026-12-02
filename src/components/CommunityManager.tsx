@@ -81,7 +81,7 @@ export function CommunityManager({
       <header className="mb-4">
         <h1 className="text-xl font-semibold">Comunidad</h1>
         <p className="text-xs text-neutral-500 mt-0.5">
-          {canManageClassroom ? "Classroom, muro y vídeos. Esto es lo que verán los clientes en su app." : "Muro de la comunidad. Publica, comenta y reacciona."}
+          {canManageClassroom ? "Classroom, muro y vídeos. Las fotos publicadas por atletas se muestran aquí antes de aprobarlas." : "Muro de la comunidad. Publica, comenta y reacciona."}
         </p>
       </header>
 

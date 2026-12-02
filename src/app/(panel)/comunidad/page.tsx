@@ -1,4 +1,6 @@
 import { redirect } from "next/navigation";
+import Link from "next/link";
+import { Flag } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getActiveProfessional } from "@/lib/session";
 import { CommunityManager } from "@/components/CommunityManager";
@@ -36,6 +38,7 @@ export default async function ComunidadPage() {
 
   return (
     <main className="mx-auto max-w-5xl">
+      {canManageClassroom && <div className="mb-4 flex justify-end"><Link href="/comunidad/moderacion" className="inline-flex items-center gap-2 rounded-xl border border-border bg-surface px-4 py-2 text-sm font-semibold text-primary hover:border-primary"><Flag size={16}/> Denuncias y moderación</Link></div>}
       <CommunityManager
         canManageClassroom={canManageClassroom}
         canModerate={canModerate}

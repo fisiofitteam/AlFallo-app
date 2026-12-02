@@ -50,6 +50,9 @@ export default async function OnboardingPage() {
             </div>
           </section>
 
+          <p className="mb-4 text-center text-xs text-muted">
+            <a href="/cliente/cuenta" className="font-semibold text-primary underline">Mi cuenta, privacidad y eliminación</a>
+          </p>
           <button className="w-full rounded-xl bg-primary px-4 py-3 font-semibold text-primary-fg transition hover:opacity-90">
             Empezar
           </button>
