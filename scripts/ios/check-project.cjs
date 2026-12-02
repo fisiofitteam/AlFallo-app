@@ -8,7 +8,7 @@ const sharp = require('sharp');
   const info = fs.readFileSync('ios/App/App/Info.plist','utf8');
   assert(config.includes('com.alfallonutrition.app'));
   assert.equal(configGenerated.appId,'com.alfallonutrition.app');
-  assert.equal(configGenerated.server.url,'https://al-fallo-app.vercel.app/cliente/login');
+  assert.equal(configGenerated.server.url,'https://al-fallo-app.vercel.app/cliente');
   assert.equal(configGenerated.ios.backgroundColor,'#241428');
   assert(project.includes('DEVELOPMENT_TEAM = 637572H8CD;'));
   assert(project.includes('TARGETED_DEVICE_FAMILY = "1";'));

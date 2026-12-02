@@ -15,6 +15,15 @@ Fecha de preparación: 2 de diciembre de 2026. **Compilación 1.0 (1) subida y a
 
 **Para instalar:** abrir el correo de invitación de TestFlight en la cuenta Apple del titular, instalar la app TestFlight en el iPhone si es necesario, aceptar la invitación e instalar Al Fallo. La aceptación y la prueba en un iPhone físico todavía requieren la intervención del usuario; no confundir «Invitado» con «Instalado».
 
+## Corrección de login para TestFlight 1.0 (2) — 2 de diciembre de 2026
+
+- **Incidencia 1.0 (1):** tras enviar credenciales en la pantalla de login, iOS abría Safari en blanco. La causa era el ámbito de navegación de Capacitor: `server.url` era `/cliente/login`; el POST navegaba a `/api/cliente/login`, fuera de ese prefijo, y el framework abría el sistema navegador.
+- **Solución:** el contenedor comienza en `https://al-fallo-app.vercel.app/cliente` y todas las transiciones del inicio de sesión siguen el mismo prefijo. `POST /cliente/auth` reutiliza la lógica de validación/creación de sesión ya existente y devuelve las mismas redirecciones HTTP 303 (válido: `/cliente`; inválido: `/cliente/login?error=invalid`). El middleware permite únicamente POST a esa ruta sin cookie.
+- El login instalado corresponde **solo a atletas**. Las cuentas de administración no están creadas como atletas y no pueden entrar por ahí; se indica expresamente en pantalla y se enlaza al login web del equipo.
+- Se previene que la WebView salga a Safari durante el inicio de sesión, sin añadir permisos a usuarios del equipo ni cambiar tablas, contraseñas o sesiones existentes.
+- Tests: código de respuesta 307 de `/cliente`, POST 303 para credenciales de prueba no válidas, pantalla con error legible y TypeScript/Next/Xcode. No se utilizaron contraseñas reales de clientes.
+- Incrementada `CURRENT_PROJECT_VERSION` a 2 para TestFlight. La compilación previa 1.0 (1) permanece como referencia histórica.
+
 ## Identidad y arquitectura
 
 - Nombre de App Store propuesto: **Al Fallo Nutrition**; nombre bajo icono de iPhone: **Al Fallo**.

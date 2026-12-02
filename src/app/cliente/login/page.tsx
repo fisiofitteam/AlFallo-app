@@ -13,7 +13,7 @@ export default async function ClientLoginPage({
 
   const errorMsg =
     searchParams.error === "invalid"
-      ? "Email o contraseña incorrectos."
+      ? "No hemos encontrado una cuenta de atleta con esos datos. Si eres del equipo, utiliza el panel profesional."
       : searchParams.error === "missing"
       ? "Introduce email y contraseña."
       : searchParams.error
@@ -29,7 +29,7 @@ export default async function ClientLoginPage({
           <p className="mt-1 text-sm text-muted">Tu app de nutrición</p>
         </div>
 
-        <form method="POST" action="/api/cliente/login" className="space-y-5">
+        <form method="POST" action="/cliente/auth" className="space-y-5">
           <div className="space-y-1.5">
             <label htmlFor="email" className="text-sm font-medium">
               Email
@@ -68,6 +68,13 @@ export default async function ClientLoginPage({
             Entrar
           </button>
         </form>
+        <p className="mt-5 text-center text-xs leading-relaxed text-muted">
+          Este es el acceso para atletas.
+          <a href="https://al-fallo-app.vercel.app/login" target="_blank" rel="noopener noreferrer"
+            className="ml-1 font-semibold text-primary underline underline-offset-2">
+            Acceder al panel del equipo
+          </a>
+        </p>
         <p className="mt-8 text-center text-xs leading-relaxed text-muted">
           Tus datos y tu privacidad son importantes.
           <a href="https://alfallonutrition.com/politica-de-privacidad/" target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-primary underline underline-offset-2">

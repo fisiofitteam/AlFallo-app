@@ -16,7 +16,9 @@ const config: CapacitorConfig = {
   appName: "Al Fallo Nutrition",
   webDir: "capacitor-www",
   server: {
-    url: "https://al-fallo-app.vercel.app/cliente/login",
+    // El prefijo incluye todas las rutas del atleta y sus redirecciones 303.
+    // Antes apuntaba a /cliente/login y WKWebView enviaba /cliente a Safari.
+    url: "https://al-fallo-app.vercel.app/cliente",
     // Nunca cargar recursos HTTP sin cifrar.
     androidScheme: "https",
     cleartext: false,

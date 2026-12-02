@@ -16,7 +16,7 @@ export function middleware(req: NextRequest) {
 
   // ── App del atleta (/cliente/*) ──────────────────────────────
   if (pathname.startsWith("/cliente")) {
-    if (pathname.startsWith("/cliente/login")) return NextResponse.next();
+    if (pathname === "/cliente/login" || (pathname === "/cliente/auth" && req.method === "POST")) return NextResponse.next();
     if (!req.cookies.get(CLIENT_SESSION_COOKIE)?.value) {
       return NextResponse.redirect(new URL("/cliente/login", req.url));
     }
