@@ -68,6 +68,12 @@ export default async function ClientLoginPage({
             Entrar
           </button>
         </form>
+        <p className="mt-8 text-center text-xs leading-relaxed text-muted">
+          Tus datos y tu privacidad son importantes.
+          <a href="https://alfallonutrition.com/politica-de-privacidad/" target="_blank" rel="noopener noreferrer" className="ml-1 font-semibold text-primary underline underline-offset-2">
+            Consulta nuestra política de privacidad
+          </a>.
+        </p>
       </div>
     </main>
   );

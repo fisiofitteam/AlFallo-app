@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { LogOut } from "lucide-react";
+import { LogOut, ShieldCheck } from "lucide-react";
 import { requireOnboardedClient } from "@/lib/client-session";
 import { ClientTabBar } from "@/components/cliente/ClientTabBar";
+import { NativeClientEnhancements } from "@/components/cliente/NativeClientEnhancements";
 import { clientLogout } from "../actions";
 
 export default async function ClientAppLayout({ children }: { children: React.ReactNode }) {
@@ -10,6 +11,7 @@ export default async function ClientAppLayout({ children }: { children: React.Re
 
   return (
     <div className="shell-cliente min-h-screen bg-bg text-text">
+      <NativeClientEnhancements />
       <div className="mx-auto flex min-h-screen max-w-lg flex-col">
         {/* Cabecera fija: avatar + saludo + cerrar sesión */}
         <header className="sticky top-0 z-30 flex items-center justify-between bg-bg/80 px-5 py-4 backdrop-blur-md">
@@ -25,6 +27,13 @@ export default async function ClientAppLayout({ children }: { children: React.Re
               <p className="text-base font-bold leading-tight">{firstName}</p>
             </div>
           </Link>
+          <div className="flex items-center gap-1">
+            <a
+              href="https://alfallonutrition.com/politica-de-privacidad/"
+              target="_blank" rel="noopener noreferrer"
+              aria-label="Política de privacidad de Al Fallo"
+              className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-primary"
+            ><ShieldCheck size={18}/></a>
           <form action={clientLogout}>
             <button
               aria-label="Cerrar sesión"
@@ -33,6 +42,7 @@ export default async function ClientAppLayout({ children }: { children: React.Re
               <LogOut size={18} />
             </button>
           </form>
+          </div>
         </header>
 
         {/* pb-24 deja hueco para que la tab bar sticky no tape el contenido. */}

@@ -1,0 +1,70 @@
+# Al Fallo Nutrition — preparación de la aplicación iOS
+
+Fecha de preparación: 2 de diciembre de 2026. **Proyecto nativo real, sin subida a App Store Connect.**
+
+## Identidad y arquitectura
+
+- Nombre de App Store propuesto: **Al Fallo Nutrition**; nombre bajo icono de iPhone: **Al Fallo**.
+- Bundle ID **provisional**: `com.alfallonutrition.app`. **Hay que registrarlo/confirmarlo en Apple Developer** antes de crear el registro de App Store Connect.
+- Equipo de Apple Developer ya utilizado para FisioFit: `637572H8CD`, cuenta personal del titular.
+- iPhone, orientación vertical, mínimo iOS 15 (Capacitor 8.4.0).
+- App icon 1024x1024 y splash generados a partir del logo oficial de Al Fallo (conservar original en `public/gasolina/al-fallo-logo.svg`). Regenerar con `npm run ios:create-assets`.
+- Framework: Capacitor 8, Swift/Xcode, plugins de estado, app lifecycle, respuesta háptica, archivos, pantalla de arranque y compartir contenido.
+- Inicio para atletas en `https://al-fallo-app.vercel.app/cliente/login`, con el backend Next.js SSR y Neon existentes. No crea una segunda base de datos ni modifica el sistema de clientes.
+- La app incluye un HTML offline dentro de `capacitor-www/index.html` como recurso de contingencia. El acceso a los datos sigue necesitando internet.
+
+### Advertencia sobre la estrategia web remota
+
+El proyecto reproduce inicialmente la arquitectura iOS que ya se usa en FisioFit: `server.url` carga el servidor Vercel desde WKWebView. **La documentación oficial de Capacitor reserva `server.url` para desarrollo/live reload y desaconseja usarla en producción.** Además, Apple App Review 4.2 no garantiza aceptar una web empaquetada. El proyecto sirve para probar la integración nativa en un simulador, pero **antes de enviar a App Review hay que valorar si conviene empaquetar un frontend nativo/local o añadir más funcionalidad específica de iOS**. No prometer que una app basada solo en una WebView vaya a ser aprobada.
+
+La aplicación incorpora un par de utilidades específicamente nativas:
+- Al reanudarse, refresca la vista para obtener datos actualizados.
+- Seleccionar secciones del menú inferior produce respuesta háptica.
+- Al descargar una dieta en iOS, obtiene el PDF del servidor con la sesión actual, lo guarda temporalmente en caché y abre la hoja nativa «Guardar en Archivos / Compartir»; después elimina el archivo temporal. En web sigue descargándose por el endpoint protegido habitual.
+- Barra de estado y áreas seguras integradas con el fondo oscuro de la app.
+
+## Desarrollo y pruebas locales
+
+En el Mac con Xcode 26.4.1:
+
+```bash
+cd ~/Desktop/al-fallo-app
+npm ci
+npm run build                  # Web existente, no static export
+npm run ios:create-assets      # Icono y splash, si se cambió la identidad visual
+npm run ios:sync               # Sincronizar los plugins de Capacitor con Swift
+npm run ios:build:sim          # Compilación Debug sin firma para iPhone 17 Pro simulator
+```
+
+La selección de desarrollador del sistema macOS apunta por defecto a CommandLineTools. El script `scripts/ios/build-simulator.sh` fuerza de forma **local** el Xcode correcto (`DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer`) sin modificar la configuración global de otros proyectos.
+
+Para abrir Xcode manualmente:
+
+```bash
+DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer npx cap open ios
+```
+
+Proyecto nativo: `ios/App/App.xcodeproj`. Esquema: `App`. ID y `DEVELOPMENT_TEAM` preconfigurados; en Xcode revisar `Signing & Capabilities` y `Automatically manage signing` al preparar la distribución a un iPhone o App Store Connect. El build local de simulador desactiva la firma porque no la necesita.
+
+## Lo que ya se ha comprobado
+
+- Construcción de un proyecto Xcode real con Capacitor 8 y seis plugins nativos.
+- Compilación de simulador (`CODE_SIGNING_ALLOWED=NO`) con Xcode 26.4.1.
+- Instalación y apertura en el simulador iPhone 17 Pro, cargando la página de acceso de Al Fallo alojada en Vercel.
+- Compilación de la aplicación web SSR con Capacitor instalado (sin alterar rutas profesionales).
+- El acceso no modifica credenciales, sesiones o datos clínicos existentes. No hemos iniciado sesión con un atleta real.
+
+## Pendiente antes de TestFlight / App Store
+
+1. Registrar el Bundle ID propuesto y crear la ficha «Al Fallo Nutrition» en App Store Connect bajo la cuenta autorizada; comprobar nombre y disponibilidad. La configuración nativa **no significa que se hayan registrado**.
+2. Configurar firma de distribución/provisioning profile para el nuevo Bundle ID y compilar un archivo `.xcarchive` firmado; a continuación subir la build a TestFlight. No se ha subido ninguna build.
+3. Probar en iPhone físico (login, cookies, plan, descarga nativa del PDF, fotos/check-ins, vídeos externos, cierre de sesión, accesibilidad). El simulador verifica un primer arranque, no una prueba de calidad funcional completa.
+4. **Revisión Apple Guideline 4.2:** la app debe ofrecer una experiencia funcional suficiente más allá de un sitio web. Se recomienda diseñar una experiencia nativa/local más completa antes de publicación general.
+5. **Privacidad (5.1.1):** revisar la política oficial `https://alfallonutrition.com/politica-de-privacidad/` para que describa exactamente los datos de salud/nutrición, el uso de proveedores, la conservación y el responsable legal actual; cumplimentar App Privacy en App Store Connect. La app enlaza esta política desde el login y el área autenticada.
+6. **Eliminar cuenta (5.1.1(v)):** diseñar/implantar en Ajustes de cliente una solicitud de eliminación sencilla y trazable, atendiendo la retención legal de información sanitaria que corresponda. A día de hoy **no existe** una experiencia completa de eliminación dentro de Al Fallo. Puede requerir respaldo legal.
+7. **Comunidad y contenido generado por usuarios (1.2):** verificar mecanismos de denunciar contenidos inadecuados, bloquear usuarios abusivos, moderación y contacto público. La moderación del equipo existente no sustituye todos los requisitos de Apple.
+8. Confirmar si existen compras/suscripciones adquiridas desde la app y su compatibilidad con App Review 3.1.
+9. Preparar capturas reales de iPhone, descripción, categoría, clasificación por edades, política de privacidad y cuenta demo con datos ficticios para revisión de Apple. No suministrar datos de atletas reales como cuenta demo.
+10. Preparar y probar push notifications nativas/APNs si se desean; **este prototipo no incluye todavía envío de push a iOS**.
+
+No se debe afirmar que la app está publicada, que Apple la ha aprobado o que está lista para App Review sin completar estas comprobaciones.

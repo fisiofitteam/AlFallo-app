@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { Capacitor } from "@capacitor/core";
 import { usePathname } from "next/navigation";
 import {
   Home,
@@ -50,6 +51,13 @@ export function ClientTabBar() {
             <li key={t.href} className="flex-1">
               <Link
                 href={t.href}
+                onClick={() => {
+                  if (Capacitor.isNativePlatform()) {
+                    void import("@capacitor/haptics")
+                      .then(({ Haptics }) => Haptics.selectionChanged())
+                      .catch(() => undefined);
+                  }
+                }}
                 aria-current={active ? "page" : undefined}
                 className={`flex flex-col items-center gap-0.5 py-2 text-[10px] font-semibold transition ${
                   active ? "text-primary" : "text-muted hover:text-text"

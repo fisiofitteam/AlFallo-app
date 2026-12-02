@@ -11,13 +11,26 @@
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "db:migrate-neon": "node --env-file=.env scripts/migrate-neon-to-supabase.mjs"
+    "db:migrate-neon": "node --env-file=.env scripts/migrate-neon-to-supabase.mjs",
+    "ios:sync": "cap sync ios",
+    "ios:open": "cap open ios",
+    "ios:assets": "capacitor-assets generate --ios",
+    "ios:build:sim": "bash scripts/ios/build-simulator.sh",
+    "ios:create-assets": "node scripts/ios/create-assets.cjs && capacitor-assets generate --ios"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.121.0",
+    "@capacitor/app": "^8.1.0",
+    "@capacitor/core": "^8.4.0",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/haptics": "^8.0.0",
+    "@capacitor/ios": "^8.4.0",
+    "@capacitor/share": "^8.0.3",
+    "@capacitor/splash-screen": "^8.0.1",
+    "@capacitor/status-bar": "^8.0.2",
     "@prisma/client": "^5.22.0",
     "@vercel/blob": "^2.4.0",
     "bcryptjs": "^2.4.3",
@@ -31,6 +44,8 @@
     "xlsx": "^0.18.5"
   },
   "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.4.0",
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20.17.6",
     "@types/react": "^18.3.12",

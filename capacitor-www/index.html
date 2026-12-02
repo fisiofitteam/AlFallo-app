@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#241428" />
+    <title>Al Fallo · Sin conexión</title>
+    <style>
+      :root { color-scheme: dark; font-family: -apple-system, BlinkMacSystemFont, system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 28px;
+        background: radial-gradient(circle at 75% 15%, #642949 0, transparent 40%), #241428; color: #fff; }
+      main { max-width: 380px; text-align: center; }
+      .brand { display: inline-flex; align-items: center; justify-content: center; width: 82px; height: 82px;
+        border-radius: 24px; background: #e6197e; font-weight: 900; font-size: 41px; margin-bottom: 27px; }
+      h1 { font-size: 27px; line-height: 1.15; letter-spacing: -.5px; }
+      p { font-size: 15px; color: #e1ccda; line-height: 1.6; }
+      button { border: 0; width: 100%; margin-top: 21px; padding: 15px 20px; border-radius: 14px;
+        font: inherit; font-weight: 700; font-size: 16px; background: #e6197e; color: #fff; cursor: pointer; }
+      small { display: block; color: #c2aac0; margin-top: 24px; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="brand" aria-hidden="true">A</div>
+      <h1>Tu nutrición, contigo</h1>
+      <p>Necesitamos conexión a internet para acceder a tu plan, tus check-ins y la comunidad de Al Fallo.</p>
+      <button onclick="window.location.replace('https://al-fallo-app.vercel.app/cliente/login')">Volver a conectar</button>
+      <small>Al Fallo Nutrition · App para atletas</small>
+    </main>
+  </body>
+</html>
