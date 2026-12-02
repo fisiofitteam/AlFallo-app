@@ -76,3 +76,9 @@ Se ha vinculado y verificado `alfallonutrition.vercel.app` al proyecto Vercel `a
 ## Privacidad de App Store Connect: declaración publicada el 2 de diciembre de 2026
 
 La declaración de **13 tipos de datos** ha sido configurada y **publicada**, con finalidades, enlace con identidad y ausencia de tracking publicitario declarado. Ver `docs/APPSTORE_PRIVACIDAD_DATOS.md` para el desglose fundamentado. La URL pública de privacidad es `https://alfallonutrition.vercel.app/politica-de-privacidad`; se ha creado una página de opciones de privacidad en `https://alfallonutrition.vercel.app/opciones-privacidad`. La ficha pública de la aplicación sigue sin enviarse a revisión.
+
+## Información de App Store Connect y soporte (2 diciembre 2026)
+
+Se ha configurado y verificado la categoría principal **Salud y forma física**, categoría secundaria **Comida y bebida**, subtítulo **Nutrición CrossFit y HYROX** y clasificación de edad generada por el cuestionario de Apple: **13+** (con variaciones regionales según Apple). La declaración de datos de privacidad figura como **Publicada**, con 13 categorías y los enlaces a la política en `alfallonutrition.vercel.app/politica-de-privacidad` y a la página pública de opciones de privacidad en `alfallonutrition.vercel.app/opciones-privacidad`.
+
+Se ha creado una página de ayuda y contacto sin autenticación para App Store: `https://alfallonutrition.vercel.app/soporte` (acceso, PDF, plan, Comunidad y privacidad). Los elementos de revisión pública pendientes son capturas reales, cuenta demo aislada, textos de la versión de App Store y verificación de los requisitos de App Review 4.2 y 5.1.1. **No se ha enviado la app a revisión pública.**
