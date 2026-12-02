@@ -72,3 +72,7 @@ No se ha publicado una declaración de privacidad completa en App Store Connect 
 ## Actualización del 2 de diciembre de 2026: dominio y datos fiscales
 
 Se ha vinculado y verificado `alfallonutrition.vercel.app` al proyecto Vercel `al-fallo-app` (sin compra). El responsable ha proporcionado el NIF **20455201J** y el domicilio fiscal **C/ Doña Liduvina Martínez, 20, 46821 Chella (Valencia), España** para los documentos legales. Se muestran en la política canónica y en el nuevo aviso legal. El contrato de futuros atletas pasa a la versión `2026-12-v3`, manteniendo los snapshots de aceptaciones anteriores. La web externa `alfallonutrition.com` queda sin cambios y no se utiliza para la privacidad de la aplicación; no existe acceso de edición a su alojamiento.
+
+## Privacidad de App Store Connect: declaración publicada el 2 de diciembre de 2026
+
+La declaración de **13 tipos de datos** ha sido configurada y **publicada**, con finalidades, enlace con identidad y ausencia de tracking publicitario declarado. Ver `docs/APPSTORE_PRIVACIDAD_DATOS.md` para el desglose fundamentado. La URL pública de privacidad es `https://alfallonutrition.vercel.app/politica-de-privacidad`; se ha creado una página de opciones de privacidad en `https://alfallonutrition.vercel.app/opciones-privacidad`. La ficha pública de la aplicación sigue sin enviarse a revisión.
