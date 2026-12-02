@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AL_FALLO_LEGAL } from "@/lib/legal-identity";
 export const metadata = { title: "Privacidad · GASOLINA | Al Fallo" };
 
 export default function PrivacyPage() {
@@ -15,7 +16,7 @@ export default function PrivacyPage() {
         <div className="mt-7 space-y-6 rounded-2xl border border-[#69405a] bg-[#2b192e] p-6 text-sm leading-relaxed text-[#f1ddec] sm:p-8">
           <section>
             <h2 className="mb-1.5 text-base font-bold text-[#ffafd6]">Responsable y finalidad</h2>
-            <p>Al Fallo Nutrition gestiona este recurso educativo. Utilizamos la información facilitada
+            <p>El responsable del tratamiento es <strong>{AL_FALLO_LEGAL.controllerName}</strong> (Al Fallo Nutrition). Gestionamos este recurso educativo. Utilizamos la información facilitada
               exclusivamente para mostrar y registrar tu resultado, comprender qué áreas interesan a quienes usan
               GASOLINA y atender las solicitudes que hagas de forma voluntaria.</p>
           </section>
@@ -42,9 +43,9 @@ export default function PrivacyPage() {
           <section>
             <h2 className="mb-1.5 text-base font-bold text-[#ffafd6]">Derechos y contacto</h2>
             <p>Puedes solicitar acceso, rectificación, supresión, limitación u oposición, según proceda,
-              escribiendo al contacto oficial de Al Fallo Nutrition:
-              <a className="ml-1 font-semibold text-[#ffadd1] underline" href="mailto:Jessmoya@alfallonutrition.com">
-                Jessmoya@alfallonutrition.com
+              escribiendo directamente al responsable:
+              <a className="ml-1 font-semibold text-[#ffadd1] underline" href={`mailto:${AL_FALLO_LEGAL.privacyContact}`}>
+                {AL_FALLO_LEGAL.privacyContact}
               </a>. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
           </section>
           <section>
@@ -55,10 +56,10 @@ export default function PrivacyPage() {
           </section>
         </div>
         <p className="mt-5 text-xs leading-relaxed text-[#bba6b5]">
-          Puedes consultar también la
-          <a href="https://alfallonutrition.com/politica-de-privacidad" target="_blank" rel="noopener noreferrer" className="ml-1 underline">
-            política de privacidad general de Al Fallo Nutrition
-          </a>.
+          Consulta la
+          <Link href={AL_FALLO_LEGAL.privacyPath} className="ml-1 underline">
+            política de privacidad general de la aplicación Al Fallo Nutrition
+          </Link>.
         </p>
         <Link href="/gasolina" className="mt-7 inline-block text-sm font-bold text-[#ff9ac9] underline">← Volver al test</Link>
       </div>

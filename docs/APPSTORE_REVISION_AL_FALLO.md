@@ -26,13 +26,17 @@
 - Las nuevas publicaciones **con fotos enviadas por atletas** quedan pendientes de aprobación del equipo antes de hacerse visibles a otras personas. El autor ve la publicación con estado «Pendiente de aprobación». El equipo puede publicar/ocultar desde su panel de Comunidad.
 - Contacto publicado en la app: `Jessmoya@alfallonutrition.com` (correo existente en la web oficial del negocio).
 
-## Atención: privacidad y titularidad legal
+## Titularidad legal de la privacidad: aplicación actualizada en diciembre 2026
 
-La política pública `https://alfallonutrition.com/politica-de-privacidad/` **responde HTTP 200**. La revisión de su contenido realizada el 2 de diciembre de 2026 indica que identifica como responsable a **Jesica Moya Sánchez**, con fecha de actualización de octubre de 2026. La app iOS se distribuye desde la cuenta personal Apple Developer del otro copropietario. La intención manifestada es facturar a su nombre como autónomo desde **enero de 2027**.
+El titular ha indicado expresamente que debe constar como responsable **Ales Faus Sánchez**. Se creó la política pública canónica de la **aplicación Al Fallo** en `https://al-fallo-app.vercel.app/politica-de-privacidad` y se actualizaron sus enlaces desde login, Mi cuenta, cabecera del atleta y GASOLINA. Contacto de privacidad: `fisiofitteam@fisiofitteam.com`, dirección de trabajo conocida del titular.
 
-**Esto requiere revisión legal antes de App Review público**: confirmar qué entidad jurídica es responsable del tratamiento en la fecha efectiva de distribución, si corresponde una autorización/contrato de tratamiento entre las partes y actualizar la política y condiciones si cambia la titularidad. No debemos modificar automáticamente el responsable de la política antes del cambio legal.
+La política distingue el tratamiento de datos reales de Al Fallo (Vercel/Neon, Vercel Blob, IA mediante Anthropic, seguimiento nutricional, comunidad y derechos) del texto **desactualizado** de `https://alfallonutrition.com/politica-de-privacidad/`, que identifica a Jess e incluye proveedores de un sistema Premium antiguo (Supabase, OpenAI/Avo, OneSignal, n8n), no representativo de la aplicación actual.
 
-La política debe recoger las categorías efectivas de datos, proveedores, finalidades, conservación, retirada de consentimiento, tratamiento de datos sanitarios y eliminación de cuenta. Verificar además la información contractual y los consentimientos de onboarding. Apple exige una política accesible también desde la app y registrada en App Store Connect.
+**IMPORTANTE: el sitio principal `alfallonutrition.com` está alojado por un proveedor externo y su código Astro no figura en el repositorio de esta aplicación ni se dispone de acceso de edición. Por tanto, su política antigua continúa públicamente accesible hasta que se actualice el sitio principal.** Esa discrepancia debe resolverse antes de solicitar revisión pública de Apple. No afirmar que está cambiado el sitio web principal.
+
+El RGPD art. 13 requiere identificar correctamente al responsable y facilitar datos de contacto. Queda por documentar la fecha efectiva de la transferencia de responsabilidad desde Jess — el titular anunció que facturará desde enero 2027, pero ha ordenado actualizar la información ya en diciembre 2026 — y validar si corresponde informar específicamente a clientes anteriores del cambio y actualizar contratos, consentimientos y documentos fiscales. Los datos no deben considerarse transferidos jurídicamente solo por cambiar el texto.
+
+**DATOS PARA CERRAR EL AVISO LEGAL DEL SITIO CORPORATIVO:** domicilio fiscal a publicar y NIF del autónomo, sin inventarlos ni exponer datos no verificados. El RGPD no exige siempre exhibir NIF en una política de privacidad, pero un sitio de contratación sujeto a LSSI-CE puede necesitar información adicional de identificación del prestador. Se requiere comprobación fiscal/jurídica.
 
 ## Cuestionario de App Privacy (borrador para revisar antes de publicar)
 
@@ -52,7 +56,7 @@ No se ha publicado una declaración de privacidad completa en App Store Connect 
 1. **Cuenta demo:** configurar un usuario ficticio con onboarding completado, plan nutricional, check-in, contenidos de prueba y acceso estable para el revisor de Apple; no usar datos de clientes reales.
 2. **Prueba real de eliminación completa:** dirección debe documentar cómo se suprimen los datos del backend y Blob, cómo se preservan solo los legalmente obligatorios y cómo se notifica al interesado.
 3. **Moderación activa:** establecer quién revisa denuncias y publicaciones pendientes y cómo se gestionan comportamientos repetidos. Verificar consentimiento/autorización de imágenes.
-4. **Revisión del contenido sanitario y de la titularidad legal** de la política de privacidad (apartado anterior).
+4. **Actualizar la política de la web principal** y completar los datos fiscales y de contacto legal, el aviso legal, y la comunicación sobre el cambio efectivo del responsable (apartado anterior).
 5. **App Store Connect:** completar App Privacy, clasificación por edades, categoría, URL de soporte, descripción, capturas auténticas de iPhone, información de revisión y datos de login demo.
 6. **App Review 4.2 (funcionalidad mínima):** la app actual usa `server.url` remoto en Capacitor para mostrar Next.js; aunque incorpora funciones nativas (háptica, refresco, PDF compartido), Apple puede considerarla una web empaquetada. Evaluar una experiencia nativa/local más completa para producción.
 7. **Pagos:** revisar si una futura contratación dentro de la app requiere In-App Purchase conforme a 3.1; no inventar un sistema de pagos para esta preparación.

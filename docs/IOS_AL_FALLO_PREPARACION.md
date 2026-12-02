@@ -8,7 +8,7 @@ Fecha de preparación: 2 de diciembre de 2026. **Compilación 1.0 (1) subida y a
 - **Apple Developer:** identificador registrado, equipo `637572H8CD`, Xcode firmado con `Apple Distribution` y perfil de distribución `iOS Team Store Provisioning Profile: com.alfallonutrition.app`.
 - **Compilación:** versión `1.0`, build `1`; archivo IPA firmado, exportado y subido exitosamente por `xcodebuild -exportArchive` con método `app-store-connect` y destino `upload`. Apple confirmó la recepción y lo procesó.
 - **Estado en TestFlight:** **En pruebas** dentro del grupo privado `Pruebas privadas Al Fallo`. Solo el titular es tester (estado `Invitado`). No hay testers externos ni beta pública.
-- **Metadatos TestFlight:** descripción de la beta, email de comentarios, URL comercial, política de privacidad y guía «Qué se debe probar» guardados en App Store Connect.
+- **Metadatos TestFlight:** descripción de la beta, email de comentarios, URL comercial, política de privacidad y guía «Qué se debe probar» guardados en App Store Connect. La URL de privacidad debe apuntar a la política canónica de la aplicación y no a la web principal que sigue desactualizada.
 - [Ficha de la app](https://appstoreconnect.apple.com/apps/6842042053)
 - [Grupo de prueba interno](https://appstoreconnect.apple.com/teams/8358e15d-c169-4761-94c9-c9521bf72393/apps/6842042053/testflight/groups/45822361-8dd5-4b5b-a855-b5ab083b20e3)
 - [Build 1.0 (1)](https://appstoreconnect.apple.com/teams/8358e15d-c169-4761-94c9-c9521bf72393/apps/6842042053/testflight/ios/434d8bc6-6e55-4f5f-a4e0-d2e1930e05e8)
@@ -80,7 +80,7 @@ Proyecto nativo: `ios/App/App.xcodeproj`. Esquema: `App`. ID y `DEVELOPMENT_TEAM
 
 1. Probar en iPhone físico (login, cookies, plan, descarga nativa del PDF, fotos/check-ins, vídeos externos, cierre de sesión, accesibilidad). El simulador verifica un primer arranque, no una prueba de calidad funcional completa.
 4. **Revisión Apple Guideline 4.2:** la app debe ofrecer una experiencia funcional suficiente más allá de un sitio web. Se recomienda diseñar una experiencia nativa/local más completa antes de publicación general.
-5. **Privacidad (5.1.1):** revisar la política oficial `https://alfallonutrition.com/politica-de-privacidad/` para que describa exactamente los datos de salud/nutrición, el uso de proveedores, la conservación y el responsable legal actual; cumplimentar App Privacy en App Store Connect. La app enlaza esta política desde el login y el área autenticada.
+5. **Privacidad (5.1.1):** revisar la política oficial `https://al-fallo-app.vercel.app/politica-de-privacidad` para que describa exactamente los datos de salud/nutrición, el uso de proveedores, la conservación y el responsable legal actual; cumplimentar App Privacy en App Store Connect. La app enlaza esta política desde el login y el área autenticada.
 6. **Eliminar cuenta (5.1.1(v)):** diseñar/implantar en Ajustes de cliente una solicitud de eliminación sencilla y trazable, atendiendo la retención legal de información sanitaria que corresponda. A día de hoy **no existe** una experiencia completa de eliminación dentro de Al Fallo. Puede requerir respaldo legal.
 7. **Comunidad y contenido generado por usuarios (1.2):** verificar mecanismos de denunciar contenidos inadecuados, bloquear usuarios abusivos, moderación y contacto público. La moderación del equipo existente no sustituye todos los requisitos de Apple.
 8. Confirmar si existen compras/suscripciones adquiridas desde la app y su compatibilidad con App Review 3.1.

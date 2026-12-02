@@ -30,8 +30,7 @@ export default async function ClientAppLayout({ children }: { children: React.Re
           <div className="flex items-center gap-1">
             <Link href="/cliente/cuenta" aria-label="Mi cuenta y privacidad" title="Mi cuenta y privacidad" className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-primary"><UserRoundCog size={18}/></Link>
             <a
-              href="https://alfallonutrition.com/politica-de-privacidad/"
-              target="_blank" rel="noopener noreferrer"
+              href="/politica-de-privacidad"
               aria-label="Política de privacidad de Al Fallo"
               className="rounded-lg p-2 text-muted transition hover:bg-surface-2 hover:text-primary"
             ><ShieldCheck size={18}/></a>

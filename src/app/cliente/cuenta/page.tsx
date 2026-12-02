@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 import { requireClient } from "@/lib/client-session";
+import { AL_FALLO_LEGAL } from "@/lib/legal-identity";
 import { prisma } from "@/lib/prisma";
 import { AccountDeletionForm } from "@/components/cliente/AccountDeletionForm";
 import { unblockCommunityMember } from "./actions";
@@ -26,8 +27,8 @@ export default async function AccountPage() {
       <section className="rounded-2xl border border-border bg-surface p-5">
         <h2 className="font-bold">Tus datos y derechos</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted">Puedes pedir acceso, corrección o supresión de tus datos. La información nutricional se trata con medidas de confidencialidad. Si tienes dudas, contacta con el responsable del servicio.</p>
-        <p className="mt-2 text-sm text-muted">Contacto para consultas de privacidad o seguridad: <a href="mailto:Jessmoya@alfallonutrition.com" className="font-semibold text-primary underline">Jessmoya@alfallonutrition.com</a>.</p>
-        <a className="mt-3 inline-block text-sm font-semibold text-primary underline" href="https://alfallonutrition.com/politica-de-privacidad/" target="_blank" rel="noopener noreferrer">Política de privacidad de Al Fallo</a>
+        <p className="mt-2 text-sm text-muted">Responsable: <strong>{AL_FALLO_LEGAL.controllerName}</strong>. Contacto de privacidad: <a href={`mailto:${AL_FALLO_LEGAL.privacyContact}`} className="font-semibold text-primary underline">{AL_FALLO_LEGAL.privacyContact}</a>.</p>
+        <a className="mt-3 inline-block text-sm font-semibold text-primary underline" href="/politica-de-privacidad">Política de privacidad de Al Fallo</a>
       </section>
       <section className="rounded-2xl border border-border bg-surface p-5 space-y-3">
         <h2 className="font-bold">Personas bloqueadas en Comunidad</h2>

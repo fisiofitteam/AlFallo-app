@@ -1,13 +1,13 @@
 // Texto del contrato/consentimiento que firma el atleta en el onboarding.
 // Versionado: si cambia el texto, sube CONTRACT_VERSION para registrar qué
 // versión aceptó cada cliente (evidencia legal).
-export const CONTRACT_VERSION = "2026-05-v1";
+export const CONTRACT_VERSION = "2026-12-v2";
 
 export const CONTRACT_TEXT = `CONTRATO DE SERVICIOS DE NUTRICIÓN ONLINE — AL FALLO NUTRITION
 
 1. Objeto. Al Fallo Nutrition presta un servicio de asesoramiento nutricional online personalizado. El servicio no sustituye el consejo médico; ante cualquier patología, consulta a tu médico.
 
-2. Datos de salud (RGPD). Tratamos tus datos personales y de salud con la única finalidad de prestarte el servicio, con base en tu consentimiento explícito. Puedes ejercer tus derechos de acceso, rectificación y supresión escribiéndonos. No cederemos tus datos a terceros salvo obligación legal.
+2. Datos personales y de salud (RGPD). El responsable del tratamiento es Ales Faus Sánchez, titular de Al Fallo Nutrition. Usamos tus datos para gestionar el servicio contratado, preparar y revisar el seguimiento nutricional y cumplir las obligaciones legales. El tratamiento de datos de salud se basa, cuando corresponda, en tu consentimiento explícito. Los profesionales autorizados y proveedores tecnológicos necesarios pueden acceder a la información para prestar el servicio, con las garantías legales aplicables. Puedes ejercer tus derechos de acceso, rectificación, supresión y los restantes reconocidos por la normativa escribiendo a fisiofitteam@fisiofitteam.com. Consulta la política completa en https://al-fallo-app.vercel.app/politica-de-privacidad.
 
 3. Compromiso del cliente. Te comprometes a facilitar información veraz sobre tu salud, hábitos y entrenamiento, y a comunicar cualquier cambio relevante (lesiones, medicación, patologías).
 
