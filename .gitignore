@@ -24,3 +24,6 @@ coverage/
 # Apple App Review demo account. Never commit passwords or test sessions.
 .app-review-demo-credentials.json
 .app-review-demo-credentials.*
+
+# Review screenshots are generated from a synthetic account only.
+appstore-review-assets/

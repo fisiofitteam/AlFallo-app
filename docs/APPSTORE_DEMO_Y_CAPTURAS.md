@@ -37,3 +37,13 @@ Capturar desde iPhone real o simulador mediante el **binario iOS firmado/compila
 - Adjuntar capturas genuinas en los tamaños que acepta App Store Connect y verificar la legibilidad en el iPhone.
 - El estado de la ficha permanece «En preparación para el envío» hasta decisión expresa del titular; **no pulsar «Añadir a revisión»** en este flujo.
 - Revisar App Review 4.2 (app basada en servidor remoto de Capacitor) y eliminación integral de datos, incluido almacenamiento externo, antes de enviar públicamente.
+
+## Material visual preparado para revisión de calidad
+
+Se han generado **siete previsualizaciones auténticas de la interfaz web móvil** con la cuenta sintética, bajo `appstore-review-assets/`. Su tamaño es **1179 × 2556 px**, y muestran Inicio, Mi plan, Plan detalle, Progreso, Check-in, Comunidad y Recetas. Se han contrastado para evitar que aparezcan nombres o datos de terceros. Los PNG no se incluyen en el repositorio.
+
+**No son capturas nativas del ejecutable iOS.** Deben revisarse contra el simulador iPhone y reemplazarse o validarse antes de presentarlas como capturas de la aplicación en App Store Connect. No manipularlas para simular una captura que no se ha realizado.
+
+Se ha preparado un simulador nuevo `AlFallo App Review iPhone` para evitar reutilizar sesiones anteriores. La autenticación nativa para capturas definitivas sigue pendiente de validación.
+
+El acceso a App Store Connect sufrió una caducidad de sesión; el formulario de credenciales de revisión no debe considerarse guardado hasta que se confirme con recarga. La contraseña de prueba solo debe guardarse localmente y renovarse si ha quedado expuesta en un registro o herramienta.
