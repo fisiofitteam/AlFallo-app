@@ -1,0 +1,54 @@
+{
+  "source": "XCUITest screenshots of compiled iOS app; no image editing",
+  "appBundle": "com.alfallonutrition.app",
+  "appVersion": "1.0",
+  "appBuild": "2",
+  "device": "iPhone 17 Pro",
+  "runtime": "iOS 26.4",
+  "date": "2026-12-03",
+  "data": "Isolated synthetic App Review account only",
+  "files": [
+    {
+      "file": "01-Inicio.png",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 420441,
+      "sha256": "809bda5c06ae5c73de3183606a7101290ff510f2798d0b67c89e7151d671c440"
+    },
+    {
+      "file": "02-Mi-plan.png",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 406684,
+      "sha256": "0d6c89706a703eca68f8c8b6794a4da1937bccc178ff9d10eee04001e943cdb1"
+    },
+    {
+      "file": "03-Plan-detalle.png",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 529894,
+      "sha256": "53678df53536a1ab8b7e7a1e2ae36c235c2d6935b3720dc33d715c0d158ed7f2"
+    },
+    {
+      "file": "04-Progreso.png",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 567584,
+      "sha256": "597680c411a12aacc990d3f59185e03886f6741dac3c6e14106cb51326daa9e3"
+    },
+    {
+      "file": "05-Comunidad.png",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 558690,
+      "sha256": "65eb345109203f2d2b549e8be75b6f67607f4e3916a07db9b8ad75921b46c052"
+    },
+    {
+      "file": "06-Recetas.png",
+      "width": 1206,
+      "height": 2622,
+      "bytes": 418618,
+      "sha256": "ee6a41f833ec105234b6de411affa283ca6eb7ac27490aefc1e3bf57f8470f82"
+    }
+  ]
+}

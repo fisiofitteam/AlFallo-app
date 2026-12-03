@@ -47,3 +47,11 @@ Se han generado **siete previsualizaciones auténticas de la interfaz web móvil
 Se ha preparado un simulador nuevo `AlFallo App Review iPhone` para evitar reutilizar sesiones anteriores. La autenticación nativa para capturas definitivas sigue pendiente de validación.
 
 El acceso a App Store Connect sufrió una caducidad de sesión; el formulario de credenciales de revisión no debe considerarse guardado hasta que se confirme con recarga. La contraseña de prueba solo debe guardarse localmente y renovarse si ha quedado expuesta en un registro o herramienta.
+
+## Continuación verificada — 3 de diciembre de 2026
+
+La autenticación nativa ha quedado comprobada mediante XCUITest en iPhone 17 Pro e iPhone 17 Pro Max. Se han generado seis capturas genuinas en cada tamaño, conservadas en `docs/appstore/` con manifiestos y un procedimiento reproducible en `scripts/app-review/capture-native.py`. Ver `docs/appstore/README.md` para el detalle; las previsualizaciones web anteriores ya no son el único material disponible.
+
+La ficha de App Store Connect tiene asociada y guardada la compilación 1.0 (2). Las credenciales de la cuenta demo, las notas y el contacto autorizado por el titular han quedado guardados y se han verificado tras recargar. No se publica aquí ningún dato privado del contacto ni contraseña. La contraseña demo se renovó antes de completar estas pruebas y guardar el acceso en Apple.
+
+La carga de las capturas está **pendiente de confirmación** por una interrupción de la conexión del navegador durante el intento. Comprobar el gestor de recursos multimedia antes de repetir la carga. La app sigue **En preparación para el envío**, sin solicitud de revisión pública.
