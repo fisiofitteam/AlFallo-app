@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { requireOnboardedClient } from "@/lib/client-session";
 import { ClientCommunity } from "@/components/ClientCommunity";
+import { communityVisibilityForAthlete } from "@/lib/app-review-demo";
 
 export const metadata = { title: "Comunidad · Al Fallo" };
 export const dynamic = "force-dynamic";
@@ -14,10 +15,10 @@ export default async function ClientComunidadPage() {
   const blockedIds = await hiddenCommunityClientIds(me.id);
   const [posts, myReactions] = await Promise.all([
     prisma.communityFeedPost.findMany({
-      where: { OR: [
+      where: { AND: [communityVisibilityForAthlete(me.id, me.isAppReviewDemo), { OR: [
         { published: true, OR: [{ authorClientId: null }, { authorClientId: { notIn: blockedIds } }] },
         { published: false, authorClientId: me.id },
-      ] },
+      ] }] },
       orderBy: [{ pinned: "desc" }, { createdAt: "desc" }],
       take: 50,
       include: {

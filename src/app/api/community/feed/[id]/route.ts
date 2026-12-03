@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getCommunityActor } from "@/lib/community-actor";
 import { FEED_CATEGORIES } from "@/lib/community-feed";
+import { canAthleteSeeCommunityPost } from "@/lib/app-review-demo";
 
 const VALID_CATEGORIES = FEED_CATEGORIES.map((c) => c.value);
 
@@ -20,9 +21,9 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
 
   const post = await prisma.communityFeedPost.findUnique({
     where: { id: params.id },
-    select: { authorProfessionalId: true, authorClientId: true },
+    select: { authorProfessionalId: true, authorClientId: true, authorClient: { select: { status: true } } },
   });
-  if (!post) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
+  if (!post || (actor.kind === "client" && !canAthleteSeeCommunityPost({ clientId: actor.clientId, isDemo: actor.isDemo }, post))) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
   if (!canEdit(actor, post)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   const b = await req.json().catch(() => ({}));
@@ -54,9 +55,9 @@ export async function DELETE(_req: NextRequest, { params }: { params: { id: stri
 
   const post = await prisma.communityFeedPost.findUnique({
     where: { id: params.id },
-    select: { authorProfessionalId: true, authorClientId: true },
+    select: { authorProfessionalId: true, authorClientId: true, authorClient: { select: { status: true } } },
   });
-  if (!post) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
+  if (!post || (actor.kind === "client" && !canAthleteSeeCommunityPost({ clientId: actor.clientId, isDemo: actor.isDemo }, post))) return NextResponse.json({ error: "No encontrado" }, { status: 404 });
   if (!canEdit(actor, post)) return NextResponse.json({ error: "Forbidden" }, { status: 403 });
 
   await prisma.communityFeedPost.delete({ where: { id: params.id } });

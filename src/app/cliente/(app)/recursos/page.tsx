@@ -9,6 +9,16 @@ export const dynamic = "force-dynamic";
 
 export default async function RecursosPage() {
   const me = await requireOnboardedClient();
+  if (me.isAppReviewDemo) return <div className="space-y-4 pt-3">
+    <h1 className="text-2xl font-extrabold">Recursos</h1>
+    <p className="text-sm text-muted">Educación nutricional para atletas de CrossFit y HYROX.</p>
+    <article className="rounded-2xl border border-border bg-surface p-5">
+      <p className="text-xs font-bold uppercase tracking-widest text-primary">Academia · Demostración</p>
+      <h2 className="mt-3 text-lg font-bold">Alimentación alrededor de tu WOD</h2>
+      <p className="mt-2 text-sm leading-6 text-muted">Aprende a organizar los hidratos, las proteínas y la hidratación alrededor de la sesión, según tu disponibilidad y tus necesidades.</p>
+      <div className="mt-4 rounded-xl bg-primary-soft p-3 text-xs text-primary">Muestra educativa ficticia. Los contenidos privados de otros atletas y del equipo no forman parte del acceso de Apple.</div>
+    </article>
+  </div>;
 
   // Mismos cursos que antes vivían en la pestaña "Cursos" de Comunidad.
   // Aquí solo cargamos cursos + progreso del cliente (sin posts del muro).

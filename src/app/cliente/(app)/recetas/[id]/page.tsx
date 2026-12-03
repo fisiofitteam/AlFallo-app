@@ -32,7 +32,8 @@ function mealTypeLabel(value: string | null | undefined): string {
 }
 
 export default async function RecipeDetailPage({ params }: { params: { id: string } }) {
-  await requireOnboardedClient();
+  const me = await requireOnboardedClient();
+  if (me.isAppReviewDemo) notFound();
   const r = await prisma.recipe.findUnique({
     where: { id: params.id },
     select: {

@@ -4,6 +4,7 @@ import { getCommunityActor } from "@/lib/community-actor";
 import { FEED_CATEGORIES } from "@/lib/community-feed";
 import { hiddenCommunityClientIds } from "@/lib/community-safety";
 import { isAllowedCommunityText } from "@/lib/community-content-guard";
+import { communityVisibilityForAthlete } from "@/lib/app-review-demo";
 
 const VALID_CATEGORIES = FEED_CATEGORIES.map((c) => c.value);
 
@@ -21,9 +22,12 @@ export async function GET() {
   const blocked = actor.kind === "client" ? await hiddenCommunityClientIds(actor.clientId) : [];
   const posts = await prisma.communityFeedPost.findMany({
     where: {
-      OR: [
-        { published: true, OR: [{ authorClientId: null }, { authorClientId: { notIn: blocked } }] },
-        ...(actor.kind === "client" ? [{ published: false, authorClientId: actor.clientId }] : []),
+      AND: [
+        ...(actor.kind === "client" ? [communityVisibilityForAthlete(actor.clientId, actor.isDemo)] : []),
+        { OR: [
+          { published: true, OR: [{ authorClientId: null }, { authorClientId: { notIn: blocked } }] },
+          ...(actor.kind === "client" ? [{ published: false, authorClientId: actor.clientId }] : []),
+        ] },
       ],
     },
     orderBy: [{ pinned: "desc" }, { createdAt: "desc" }],

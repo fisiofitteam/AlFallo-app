@@ -4,12 +4,14 @@ import { redirect } from "next/navigation";
 import { cache } from "react";
 import { prisma } from "@/lib/prisma";
 import { CLIENT_SESSION_COOKIE } from "@/lib/client-auth";
+import { isReviewDemoStatus } from "@/lib/app-review-demo";
 
 export type ActiveClient = {
   id: string;
   fullName: string;
   email: string | null;
   onboardingComplete: boolean;
+  isAppReviewDemo: boolean;
 };
 
 function isOnboardingComplete(c: { anamnesisCompletedAt: Date | null; contractSignedAt: Date | null }) {
@@ -33,6 +35,7 @@ export const getActiveClient = cache(async (): Promise<ActiveClient | null> => {
     fullName: c.fullName,
     email: c.email,
     onboardingComplete: isOnboardingComplete(c),
+    isAppReviewDemo: isReviewDemoStatus(c.status),
   };
 });
 

@@ -21,7 +21,17 @@ const MEAL_TYPES = [
 ];
 
 export default async function RecetasPage() {
-  await requireOnboardedClient();
+  const me = await requireOnboardedClient();
+  if (me.isAppReviewDemo) return <div className="space-y-4 pt-3">
+    <h1 className="text-2xl font-extrabold">Recetas</h1>
+    <p className="text-sm text-muted">Una biblioteca de ideas sencillas para organizar tus comidas.</p>
+    <article className="rounded-2xl border border-border bg-surface p-5">
+      <p className="text-xs font-bold uppercase tracking-widest text-primary">Recetario · Demostración</p>
+      <h2 className="mt-3 text-xl font-bold">Ideas para tu semana</h2>
+      <p className="mt-2 text-sm leading-6 text-muted">Desayunos con yogur, fruta y cereales; comidas con arroz, verduras y proteína; cenas sencillas que puedas preparar con antelación.</p>
+      <p className="mt-4 rounded-xl bg-primary-soft px-3 py-2 text-xs text-primary">Contenido ficticio para la revisión de la App Store. No muestra recetas ni datos de otros atletas.</p>
+    </article>
+  </div>;
 
   const recipes = await prisma.recipe.findMany({
     orderBy: [{ mealType: "asc" }, { title: "asc" }],

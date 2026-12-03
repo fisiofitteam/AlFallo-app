@@ -25,6 +25,7 @@ import { HabitTodayCard, type HabitTodayItem } from "@/components/cliente/HabitT
 import { ReferralBanner } from "@/components/cliente/ReferralBanner";
 import { listActiveCompetitionPlans } from "@/lib/competitionPlans";
 import { Trophy } from "lucide-react";
+import { communityVisibilityForAthlete } from "@/lib/app-review-demo";
 
 export const metadata = { title: "Al Fallo" };
 
@@ -70,13 +71,13 @@ function avocadoSrc(key: string): string | null {
 // Calcula si hay publicaciones en /comunidad que el cliente todavía no ha visto.
 // Compara el último post (ajeno) con `communityLastSeenAt`. Si nunca ha entrado,
 // cualquier post cuenta como novedad.
-async function hasNewCommunity(clientId: string): Promise<boolean> {
+async function hasNewCommunity(clientId: string, isDemo: boolean): Promise<boolean> {
   const me = await prisma.client.findUnique({
     where: { id: clientId },
     select: { communityLastSeenAt: true },
   });
   const latest = await prisma.communityFeedPost.findFirst({
-    where: { published: true, NOT: { authorClientId: clientId } },
+    where: { AND: [communityVisibilityForAthlete(clientId, isDemo), { published: true, NOT: { authorClientId: clientId } }] },
     orderBy: { createdAt: "desc" },
     select: { createdAt: true },
   });
@@ -87,7 +88,7 @@ async function hasNewCommunity(clientId: string): Promise<boolean> {
 
 export default async function ClientHomePage() {
   const me = await requireOnboardedClient();
-  const newCommunity = await hasNewCommunity(me.id);
+  const newCommunity = await hasNewCommunity(me.id, me.isAppReviewDemo);
   // Frase del día (estable durante todo el calendario, ver lib/dailyQuote).
   const quote = getDailyQuote();
   // Aviso de check-in: solo se ve el lunes hasta que el cliente lo envía.

@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActiveClient } from "@/lib/client-session";
+import { canAthleteSeeCommunityPost } from "@/lib/app-review-demo";
 
 const REASONS = ["spam", "acoso", "contenido_inapropiado", "informacion_engañosa", "otro"] as const;
 export async function POST(req: NextRequest) {
@@ -15,8 +16,8 @@ export async function POST(req: NextRequest) {
   if (!type || !reason || !/^c[a-z0-9]{10,}$/.test(postId) || (type === "comment" && !/^c[a-z0-9]{10,}$/.test(commentId))) {
     return NextResponse.json({ error: "Completa los datos de la denuncia." }, { status: 400 });
   }
-  const post = await prisma.communityFeedPost.findFirst({ where: { id: postId, published: true }, select: { id: true } });
-  if (!post) return NextResponse.json({ error: "Publicación no disponible." }, { status: 404 });
+  const post = await prisma.communityFeedPost.findFirst({ where: { id: postId, published: true }, select: { id: true, authorClientId: true, authorClient: { select: { status: true } } } });
+  if (!post || !canAthleteSeeCommunityPost({ clientId: me.id, isDemo: me.isAppReviewDemo }, post)) return NextResponse.json({ error: "Publicación no disponible." }, { status: 404 });
   if (type === "comment") {
     const comment = await prisma.communityComment.findFirst({ where: { id: commentId, postId }, select: { id: true } });
     if (!comment) return NextResponse.json({ error: "Comentario no disponible." }, { status: 404 });

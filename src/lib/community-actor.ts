@@ -10,7 +10,7 @@ import { getActiveClient } from "@/lib/client-session";
 
 export type CommunityActor =
   | { kind: "team"; professionalId: string; clientId: null; name: string; imageUrl: string | null; isManager: boolean }
-  | { kind: "client"; professionalId: null; clientId: string; name: string; imageUrl: string | null; isManager: false };
+  | { kind: "client"; professionalId: null; clientId: string; name: string; imageUrl: string | null; isManager: false; isDemo: boolean };
 
 export async function getCommunityActor(): Promise<CommunityActor | null> {
   // Si hay sesión de equipo activa, esa gana (caso CEO logueado mira /comunidad).
@@ -34,6 +34,7 @@ export async function getCommunityActor(): Promise<CommunityActor | null> {
       name: client.fullName,
       imageUrl: null, // los clientes no tienen photo todavía
       isManager: false,
+      isDemo: client.isAppReviewDemo,
     };
   }
   return null;

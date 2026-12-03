@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getActiveClient } from "@/lib/client-session";
 import { hiddenCommunityClientIds } from "@/lib/community-safety";
+import { APP_REVIEW_DEMO_STATUS } from "@/lib/app-review-demo";
 
 export const dynamic = "force-dynamic";
 export async function GET() {
@@ -15,7 +16,8 @@ export async function POST(req: NextRequest) {
   const data = await req.json().catch(() => ({}));
   const targetId = typeof data.clientId === "string" ? data.clientId : "";
   if (!/^c[a-z0-9]{10,}$/.test(targetId) || targetId === me.id) return NextResponse.json({ error: "Atleta inválido" }, { status: 400 });
-  const exists = await prisma.client.count({ where: { id: targetId } });
+  if (me.isAppReviewDemo) return NextResponse.json({ error: "Esta función no está disponible en la cuenta de demostración." }, { status: 403 });
+  const exists = await prisma.client.count({ where: { id: targetId, status: { not: APP_REVIEW_DEMO_STATUS } } });
   if (!exists) return NextResponse.json({ error: "Atleta no encontrado" }, { status: 404 });
   await prisma.communityBlock.upsert({
     where: { blockerClientId_blockedClientId: { blockerClientId: me.id, blockedClientId: targetId } },
