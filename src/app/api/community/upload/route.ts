@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { getCommunityActor } from "@/lib/community-actor";
+import { clientErasure } from "@/lib/client-erasure";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -37,10 +38,16 @@ export async function POST(req: Request) {
           ],
           maximumSizeInBytes: 80 * 1024 * 1024,
           addRandomSuffix: true,
+          tokenPayload: actor.kind === "client" ? JSON.stringify({ clientId: actor.clientId }) : undefined,
         };
       },
-      onUploadCompleted: async () => {
-        // No-op: la URL se devuelve al cliente directamente.
+      onUploadCompleted: async ({ blob, tokenPayload }) => {
+        if (!tokenPayload) return; // Team uploads have no client owner.
+        const payload = JSON.parse(tokenPayload) as { clientId?: string };
+        if (typeof payload.clientId !== "string" || !/^c[a-z0-9]{10,}$/.test(payload.clientId)) {
+          throw new Error("Propietario del archivo no válido.");
+        }
+        await clientErasure.recordUpload(payload.clientId, blob.url);
       },
     });
     return NextResponse.json(json);

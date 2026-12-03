@@ -220,9 +220,11 @@ export async function deleteClient(formData: FormData) {
     return;
   }
 
-  await prisma.client.delete({ where: { id: clientId } });
+  const { clientErasure } = await import("@/lib/client-erasure");
+  await clientErasure.eraseAccount(clientId, confirmName);
+  revalidatePath("/ajustes/privacidad");
   revalidatePath("/clientes");
-  redirect("/clientes");
+  redirect(prof.role === "ceo" ? "/ajustes/privacidad" : "/clientes");
 }
 
 // Establece/restablece la contraseña de acceso del cliente a la app.

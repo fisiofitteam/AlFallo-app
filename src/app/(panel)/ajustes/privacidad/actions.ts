@@ -2,31 +2,47 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
 import { requireRealCeo } from "@/lib/session";
+import { clientErasure } from "@/lib/client-erasure";
 
-/** Marca que el responsable está estudiando la supresión. Nunca borra datos. */
+async function requestFromForm(data: FormData) {
+  const id = String(data.get("id") || "");
+  if (!/^c[a-z0-9]{10,}$/.test(id)) return null;
+  return prisma.clientDeletionRequest.findUnique({ where: { id } });
+}
+
 export async function beginDeletionReview(data: FormData) {
   await requireRealCeo();
-  const id = String(data.get("id") || "");
-  if (!/^c[a-z0-9]{10,}$/.test(id)) return;
+  const request = await requestFromForm(data);
+  if (!request) return;
   await prisma.clientDeletionRequest.updateMany({
-    where: { id, status: "pending" }, data: { status: "processing" },
+    where: { id: request.id, status: "pending" }, data: { status: "processing" },
   });
   revalidatePath("/ajustes/privacidad");
 }
 
-/** Solo registrar una supresión DESPUÉS de verificar que la cuenta ya no existe. */
+export async function retryAccountFiles(data: FormData) {
+  await requireRealCeo();
+  const request = await requestFromForm(data);
+  if (!request || request.status !== "processing") return;
+  await clientErasure.cleanFiles(request.clientId);
+  revalidatePath("/ajustes/privacidad");
+}
+
+export async function reviewExternalFiles(data: FormData) {
+  await requireRealCeo();
+  if (data.get("reviewed") !== "on") return;
+  const note = String(data.get("note") || "").trim();
+  if (note.length < 20 || note.length > 2000) return;
+  const request = await requestFromForm(data);
+  if (!request || request.status !== "processing") return;
+  await clientErasure.reviewExceptions(request.clientId, note);
+  revalidatePath("/ajustes/privacidad");
+}
+
 export async function confirmAccountErasure(data: FormData) {
   const professional = await requireRealCeo();
-  const id = String(data.get("id") || "");
-  if (!/^c[a-z0-9]{10,}$/.test(id)) return;
-  const request = await prisma.clientDeletionRequest.findUnique({ where: { id } });
-  if (!request || request.status !== "processing") return;
-  const exists = await prisma.client.count({ where: { id: request.clientId } });
-  if (exists > 0) return; // No permitimos afirmar cumplimiento sin eliminar el acceso y registros.
-  await prisma.clientDeletionRequest.update({
-    where: { id },
-    data: { status: "completed", processedAt: new Date(), processedBy: professional.id,
-      resolution: "Cuenta eliminada del sistema; supresión confirmada por dirección." },
-  });
+  const request = await requestFromForm(data);
+  if (!request) return;
+  await clientErasure.confirmErasure(request.clientId, professional.id);
   revalidatePath("/ajustes/privacidad");
 }

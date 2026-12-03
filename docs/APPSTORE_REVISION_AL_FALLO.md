@@ -82,3 +82,8 @@ La declaración de **13 tipos de datos** ha sido configurada y **publicada**, co
 Se ha configurado y verificado la categoría principal **Salud y forma física**, categoría secundaria **Comida y bebida**, subtítulo **Nutrición CrossFit y HYROX** y clasificación de edad generada por el cuestionario de Apple: **13+** (con variaciones regionales según Apple). La declaración de datos de privacidad figura como **Publicada**, con 13 categorías y los enlaces a la política en `alfallonutrition.vercel.app/politica-de-privacidad` y a la página pública de opciones de privacidad en `alfallonutrition.vercel.app/opciones-privacidad`.
 
 Se ha creado una página de ayuda y contacto sin autenticación para App Store: `https://alfallonutrition.vercel.app/soporte` (acceso, PDF, plan, Comunidad y privacidad). Los elementos de revisión pública pendientes son capturas reales, cuenta demo aislada, textos de la versión de App Store y verificación de los requisitos de App Review 4.2 y 5.1.1. **No se ha enviado la app a revisión pública.**
+
+
+## Actualización del 3 de diciembre de 2026: archivos asociados a cuentas
+
+El borrado ahora captura los archivos antes de eliminar la cuenta, comprueba los resultados en Vercel Blob y registra fallos para reintentar desde dirección. Los archivos compartidos o externos no se eliminan indiscriminadamente y requieren resolución documentada. El servidor impide cerrar una solicitud con archivos pendientes o sin inventario previo. Las nuevas subidas quedan vinculadas al atleta mediante el callback firmado, incluso cuando aún no se han publicado. La implementación y sus límites se describen en `docs/ACCOUNT_ERASURE.md`; el procedimiento de conservación y revisión de dirección se mantiene. No se ha enviado la app a revisión de Apple.
