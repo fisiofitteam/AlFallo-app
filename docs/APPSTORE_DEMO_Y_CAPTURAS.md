@@ -54,4 +54,11 @@ La autenticación nativa ha quedado comprobada mediante XCUITest en iPhone 17 Pr
 
 La ficha de App Store Connect tiene asociada y guardada la compilación 1.0 (2). Las credenciales de la cuenta demo, las notas y el contacto autorizado por el titular han quedado guardados y se han verificado tras recargar. No se publica aquí ningún dato privado del contacto ni contraseña. La contraseña demo se renovó antes de completar estas pruebas y guardar el acceso en Apple.
 
-La carga de las capturas está **pendiente de confirmación** por una interrupción de la conexión del navegador durante el intento. Comprobar el gestor de recursos multimedia antes de repetir la carga. La app sigue **En preparación para el envío**, sin solicitud de revisión pública.
+La carga de capturas quedó **confirmada el 3 de diciembre de 2026**: ocho imágenes nativas, cuatro por tamaño, en el orden Inicio, Mi plan, Progreso y Comunidad. El gestor multimedia de Apple mantiene «4 de 10» en ambos tamaños tras recargar. La app sigue **En preparación para el envío**, sin solicitud de revisión pública.
+
+La revisión adicional del código de eliminación confirma que `deleteClient` borra la fila de cliente y las relaciones configuradas en Prisma, pero no llama a la eliminación de archivos en Vercel Blob. `confirmAccountErasure` solo comprueba que la cuenta no exista. Por tanto, las capturas y la ficha están preparadas, pero la supresión de archivos externos sigue pendiente antes del envío; no se ha afirmado que ese flujo esté completado ni se han borrado datos reales.
+
+
+## Cierre técnico del borrado de archivos — 3 de diciembre de 2026
+
+Se implementa un inventario persistente previo a la eliminación, borrado verificado en Vercel Blob, reintentos y revisión explícita de archivos externos o compartidos. El cierre ya no depende únicamente de que la fila de cliente haya desaparecido. Las subidas del atleta registradas por el callback firmado se conservan en el inventario aunque no se publique contenido; si terminan tarde, reabren la solicitud. Ver `docs/ACCOUNT_ERASURE.md` para alcance, migración y pruebas. La ficha de Apple sigue sin enviarse a revisión.

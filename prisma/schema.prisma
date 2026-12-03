@@ -1325,6 +1325,11 @@ model ClientDeletionRequest {
   processedAt DateTime?
   processedBy String?
   resolution  String?
+  filesCapturedAt DateTime?
+  filesVerifiedAt DateTime?
+  filesLeaseUntil DateTime?
+  filesReviewNote String?
+  files ClientErasureFile[]
 
   @@index([status, createdAt])
 }
@@ -2232,4 +2237,29 @@ model Carousel {
 
   @@index([status])
   @@index([createdAt])
+}
+
+
+// Durable inventory survives deletion of the client and supports storage retries.
+model ClientErasureFile {
+  id String @id @default(cuid())
+  requestId String
+  request ClientDeletionRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  url String
+  status String @default("pending") // pending | error | deleted | shared | external | reviewed
+  reason String?
+  reviewedAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([requestId, url])
+  @@index([requestId, status])
+}
+
+// Signed upload callbacks record ownership even if no post is ultimately saved.
+// Deliberately no Client FK: uploads can finish after the account has been removed.
+model ClientStoredFile {
+  url String @id
+  clientId String
+  createdAt DateTime @default(now())
+  @@index([clientId])
 }

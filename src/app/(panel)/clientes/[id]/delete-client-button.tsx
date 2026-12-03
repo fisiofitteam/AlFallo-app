@@ -57,7 +57,7 @@ export function DeleteClientButton({
       <p className="text-xs text-muted">
         Escribe <span className="font-semibold text-text">{clientName}</span>{" "}
         para confirmar. Se borrarán planes, check-ins, métricas, contraseña y
-        cualquier rastro del atleta en la comunidad. No se puede deshacer.
+        sus publicaciones en la comunidad. Se limpiarán también sus archivos propios; dirección podrá revisar los archivos compartidos o pendientes en Ajustes → Privacidad. No se puede deshacer.
       </p>
       <input
         name="confirmName"

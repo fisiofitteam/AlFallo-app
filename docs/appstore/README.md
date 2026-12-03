@@ -33,5 +33,6 @@ La herramienta copia la configuración y las credenciales locales a una carpeta 
 - Usuario y contraseña demo, nombre de contacto, teléfono proporcionado por el titular, correo y notas guardados. Se confirmó la persistencia tras recargar.
 - La ficha permanece **En preparación para el envío**. No se pulsó **Añadir a revisión**.
 - El gestor de medios consultado exige el grupo iPhone con Dynamic Island de pantalla mediana (6,1 / 6,3 pulgadas); el grupo grande es opcional.
-- Se intentó cargar cuatro capturas del grupo mediano, pero el navegador interrumpió la operación. **La carga no está confirmada**: comprobar primero el contador y las miniaturas antes de reintentar para evitar duplicados.
-- Siguen pendientes las revisiones generales ya documentadas de eliminación completa y experiencia nativa antes de decidir el envío público.
+- **Carga confirmada el 3 de diciembre de 2026:** cuatro capturas en el grupo mediano (1206 × 2622 px) y cuatro en el grupo grande (1320 × 2868 px), en el orden Inicio, Mi plan, Progreso y Comunidad. Apple muestra «4 de 10» en ambos grupos tras recargar; se comprobaron también las miniaturas. No hay duplicados ni imágenes de clientes reales.
+- La interrupción de la subida se resolvió tras habilitar el acceso a URL de archivo de la extensión de Chrome. Se utilizaron los originales ya preparados, sin modificar imágenes.
+- El flujo de archivos asociados a la eliminación de cuentas se ha completado con inventario persistente, borrado verificado y revisión de excepciones; ver `docs/ACCOUNT_ERASURE.md`. La decisión de envío público y la evaluación de Apple sobre la experiencia nativa continúan separadas de esta preparación.

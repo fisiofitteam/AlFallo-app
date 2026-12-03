@@ -69,7 +69,7 @@ export function DeleteClientIconButton({
               Vas a eliminar a <span className="font-semibold text-text">{clientName}</span>{" "}
               y todos sus datos: planes, check-ins, métricas, acceso a la app,
               comentarios en la comunidad, periodos de programa, hábitos,
-              formularios respondidos, planes de competición. <strong>No se puede deshacer.</strong>
+              formularios respondidos y planes de competición. También se limpiarán sus archivos propios; dirección podrá revisar los archivos compartidos o pendientes en Ajustes → Privacidad. <strong>No se puede deshacer.</strong>
             </p>
             <label className="mb-1 block text-xs font-semibold text-muted">
               Escribe el nombre completo para confirmar
