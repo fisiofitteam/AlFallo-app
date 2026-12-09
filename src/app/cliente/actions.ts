@@ -182,6 +182,7 @@ export async function submitCheckIn(formData: FormData): Promise<CheckInResult> 
   });
 
   revalidatePath("/cliente/checkin");
+  revalidatePath("/cliente/progreso");
   revalidatePath("/cliente");
   return { ok: true };
 }
@@ -215,6 +216,7 @@ export async function updateCheckIn(formData: FormData): Promise<CheckInResult> 
 
   revalidatePath("/cliente/checkin");
   revalidatePath(`/cliente/checkin/${id}`);
+  revalidatePath("/cliente/progreso");
   return { ok: true };
 }
 
