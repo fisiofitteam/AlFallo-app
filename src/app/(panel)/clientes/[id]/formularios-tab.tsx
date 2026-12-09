@@ -1,9 +1,11 @@
+import Link from "next/link";
 import { CheckCircle2, Clock } from "lucide-react";
+import { SatisfactionReviewButton } from "@/components/SatisfactionReviewButton";
 import { prisma } from "@/lib/prisma";
 import { parseQuestions, type SatisfactionQuestion } from "@/lib/satisfactionForms";
 
 function formatDate(d: Date): string {
-  return d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric" });
+  return d.toLocaleDateString("es-ES", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/Madrid" });
 }
 
 function answerLabel(q: SatisfactionQuestion, value: unknown): string {
@@ -18,7 +20,7 @@ function answerLabel(q: SatisfactionQuestion, value: unknown): string {
   return "—";
 }
 
-export async function FormulariosTab({ clientId }: { clientId: string }) {
+export async function FormulariosTab({ clientId, backHref }: { clientId: string; backHref?: string }) {
   // Traemos TODOS los formularios activos + las respuestas del cliente. Así
   // vemos también los que aún tiene pendientes.
   const [forms, responses] = await Promise.all([
@@ -28,6 +30,7 @@ export async function FormulariosTab({ clientId }: { clientId: string }) {
     prisma.satisfactionResponse.findMany({
       where: { clientId },
       orderBy: { submittedAt: "desc" },
+      include: { reviewedBy: { select: { fullName: true } } },
     }),
   ]);
 
@@ -64,7 +67,8 @@ export async function FormulariosTab({ clientId }: { clientId: string }) {
         return (
           <article
             key={f.id}
-            className={`rounded-2xl border p-5 ${
+            id={response ? `respuesta-${response.id}` : undefined}
+            className={`scroll-mt-6 rounded-2xl border p-5 ${
               response ? "border-border bg-surface" : "border-dashed border-border bg-bg/40"
             }`}
           >
@@ -114,9 +118,7 @@ export async function FormulariosTab({ clientId }: { clientId: string }) {
                         {q.type === "scale" ? (
                           <p className="mt-0.5 text-lg font-bold text-primary">
                             {answerLabel(q, value)}
-                            <span className="ml-1 text-xs font-medium text-muted">
-                              / {Math.max(q.scaleMin, q.scaleMax)}
-                            </span>
+
                           </p>
                         ) : (
                           <p className="mt-1 whitespace-pre-wrap text-sm text-text">
@@ -135,6 +137,29 @@ export async function FormulariosTab({ clientId }: { clientId: string }) {
                 El atleta aún no lo ha respondido. Le saltará automáticamente cuando
                 llegue a la semana {f.weekOffset} de su programa.
               </p>
+            )}
+            {response && (
+              <footer className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4">
+                <div>
+                  <p className={`mb-2 flex items-center gap-1.5 text-xs font-medium ${response.reviewedAt ? "text-emerald-700" : "text-amber-700"}`}>
+                    {response.reviewedAt ? <CheckCircle2 size={14} /> : <Clock size={14} />}
+                    {response.reviewedAt
+                      ? `Revisado${response.reviewedBy ? ` por ${response.reviewedBy.fullName}` : ""} · ${formatDate(response.reviewedAt)}`
+                      : "Pendiente de revisión del equipo"}
+                  </p>
+                  <SatisfactionReviewButton
+                    key={`${response.id}:${response.submittedAt.toISOString()}:${Boolean(response.reviewedAt)}`}
+                    responseId={response.id}
+                    submittedAt={response.submittedAt.toISOString()}
+                    reviewed={Boolean(response.reviewedAt)}
+                  />
+                </div>
+                {backHref && (
+                  <Link href={backHref} className="rounded-xl border border-border px-4 py-2 text-sm font-semibold hover:border-primary">
+                    Volver a formularios
+                  </Link>
+                )}
+              </footer>
             )}
           </article>
         );
