@@ -45,6 +45,8 @@ export async function submitSatisfaction(formId: string, formData: FormData) {
     update: {
       answers: answers as unknown as Prisma.InputJsonValue,
       submittedAt: new Date(),
+      reviewedAt: null,
+      reviewedById: null,
     },
   });
 
@@ -72,5 +74,7 @@ export async function submitSatisfaction(formId: string, formData: FormData) {
   }
 
   revalidatePath("/cliente");
+  revalidatePath("/");
+  revalidatePath(`/clientes/${client.id}`);
   redirect("/cliente?formulario=ok");
 }

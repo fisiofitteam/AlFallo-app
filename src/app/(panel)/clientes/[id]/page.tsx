@@ -30,6 +30,7 @@ import { CheckInsTab } from "./checkins-tab";
 import { EvolucionTab } from "./evolucion-tab";
 import { ProgramaSection } from "./programa-tab";
 import { FormulariosTab } from "./formularios-tab";
+import { formsPanelHref, parseFormReviewFilter, parseFormReviewPage } from "@/lib/form-review-navigation";
 import { CompeticionTab } from "./competicion-tab";
 import { listPeriodsForClient } from "@/lib/subscriptions";
 import { hasFulfilledLatestRequest, getCheckInDaysForClient } from "@/lib/weeklyCheckin";
@@ -96,7 +97,7 @@ export default async function ClientDetailPage({
   searchParams,
 }: {
   params: { id: string };
-  searchParams: { tab?: string; planId?: string; error?: string };
+  searchParams: { tab?: string; planId?: string; error?: string; from?: string; reviewStatus?: string; formsPage?: string };
 }) {
   const prof = await requireProfessional();
   if (!CLIENT_ACCESS_ROLES.includes(prof.role)) redirect("/");
@@ -121,6 +122,13 @@ export default async function ClientDetailPage({
 
   const manager = isManagerRole(prof.role);
   const active = parseSection(searchParams.tab);
+  const fromForms = searchParams.from === "formularios";
+  const reviewFilter = parseFormReviewFilter(searchParams.reviewStatus);
+  const formsPage = parseFormReviewPage(searchParams.formsPage);
+  const backHref = fromForms ? formsPanelHref(reviewFilter, formsPage) : "/clientes";
+  const formOriginQuery = fromForms
+    ? `&from=formularios&reviewStatus=${reviewFilter}&formsPage=${formsPage}`
+    : "";
 
   // Consultas condicionadas por pestaña: antes se pedían plantillas,
   // profesionales y métricas aun cuando esas secciones no estaban abiertas.
@@ -218,10 +226,10 @@ export default async function ClientDetailPage({
     <div className="mx-auto max-w-7xl px-4 py-6 md:px-8 md:py-8">
       {/* Back link + cabecera del cliente */}
       <Link
-        href="/clientes"
+        href={backHref}
         className="mb-3 inline-flex items-center gap-1.5 text-sm text-muted hover:text-primary"
       >
-        <ArrowLeft size={16} /> Clientes
+        <ArrowLeft size={16} /> {fromForms ? "Volver a formularios" : "Clientes"}
       </Link>
 
       <header className="mb-8 flex flex-wrap items-start gap-4">
@@ -260,7 +268,7 @@ export default async function ClientDetailPage({
             return (
               <Link
                 key={s.key}
-                href={`/clientes/${client.id}?tab=${s.key}`}
+                href={`/clientes/${client.id}?tab=${s.key}${formOriginQuery}`}
                 className={`flex items-start gap-3 rounded-xl px-3 py-2.5 transition ${
                   isActive
                     ? "bg-primary-soft text-primary"
@@ -393,7 +401,7 @@ export default async function ClientDetailPage({
           ) : active === "marcas" ? (
             <MarksSection clientId={client.id} />
           ) : active === "formularios" ? (
-            <FormulariosTab clientId={client.id} />
+            <FormulariosTab clientId={client.id} backHref={fromForms ? backHref : undefined} />
           ) : active === "competicion" ? (
             <CompeticionTabAsync clientId={client.id} />
           ) : active === "programa" ? (

@@ -33,7 +33,7 @@ export async function getPanelKpis(now = new Date(), professional?: { id: string
   const canSeeForms = Boolean(professional && CLIENT_ACCESS_ROLES.includes(professional.role));
   const visibleClientScope = professional && !isManagerRole(professional.role)
     ? { client: { nutritionistId: professional.id } } : {};
-  const [totalClientes, sinAsignar, renovanEn30d, checkinsPendientes, formulariosRespondidos, llamadas7d] = await Promise.all([
+  const [totalClientes, sinAsignar, renovanEn30d, checkinsPendientes, formulariosPendientes, llamadas7d] = await Promise.all([
     prisma.client.count(),
     prisma.client.count({ where: { nutritionistId: null, status: { not: "baja" } } }),
     // Periodos activos que vencen en los próximos 30d — desde aquí gestiona
@@ -45,7 +45,7 @@ export async function getPanelKpis(now = new Date(), professional?: { id: string
       },
     }),
     canSeeForms ? prisma.checkIn.count({ where: { reviewedAt: null, ...visibleClientScope } }) : Promise.resolve(0),
-    canSeeForms ? prisma.satisfactionResponse.count({ where: visibleClientScope }) : Promise.resolve(0),
+    canSeeForms ? prisma.satisfactionResponse.count({ where: { ...visibleClientScope, reviewedAt: null } }) : Promise.resolve(0),
     prisma.scheduledCall.count({ where: { scheduledAt: { gte: now, lte: in7d } } }),
   ]);
 
@@ -55,7 +55,7 @@ export async function getPanelKpis(now = new Date(), professional?: { id: string
     { key: "renuevan30", label: "Renuevan en 30d", value: String(renovanEn30d), tone: "accent", href: "/renovaciones" },
     ...(canSeeForms ? [
       { key: "checkins", label: "Check-ins por revisar", value: String(checkinsPendientes), tone: "accent" as const, href: "/revisar/formularios" },
-      { key: "formularios", label: "Formularios respondidos", value: String(formulariosRespondidos), tone: "accent" as const, href: "/?tab=formularios" },
+      { key: "formularios", label: "Formularios por revisar", value: String(formulariosPendientes), tone: "accent" as const, href: "/?tab=formularios" },
     ] : []),
     { key: "adherencia", label: "Adherencia media", value: "—", hint: "Pendiente sistema", tone: "muted" },
     { key: "renovacion", label: "Tasa renovación", value: "—", hint: "Pendiente sistema", tone: "muted" },

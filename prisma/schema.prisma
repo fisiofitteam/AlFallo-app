@@ -44,6 +44,7 @@ model Professional {
   clients              Client[]              @relation("NutritionistClients")
   createdPlans         NutritionPlan[]
   reviewedCheckIns     CheckIn[]             @relation("CheckInReviewer")
+  reviewedSatisfactionResponses SatisfactionResponse[] @relation("SatisfactionReviewer")
   payrolls             PayrollPayment[]
   leadsAsSetter        Lead[]                @relation("LeadsAsSetter")
   leadsAsCloser        Lead[]                @relation("LeadsAsCloser")
@@ -1838,7 +1839,11 @@ model SatisfactionResponse {
   // { [questionId]: number | string }
   answers     Json
   submittedAt DateTime         @default(now())
+  reviewedAt  DateTime?
+  reviewedById String?
+  reviewedBy Professional? @relation("SatisfactionReviewer", fields: [reviewedById], references: [id], onDelete: SetNull)
 
+  @@index([reviewedAt, submittedAt])
   @@unique([clientId, formId])
   @@index([formId])
   @@index([clientId])

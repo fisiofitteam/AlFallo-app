@@ -17,6 +17,7 @@ import { PanelKpiRow } from "@/components/panel/PanelKpiRow";
 import { ObjectivesBlock } from "@/components/panel/ObjectivesBlock";
 import { getPanelKpis } from "@/lib/panelKpis";
 import type { PeriodPreset } from "@/lib/teamMetrics";
+import { parseFormReviewFilter, parseFormReviewPage } from "@/lib/form-review-navigation";
 
 const TAB_ALIASES: Record<string, PanelTab> = {
   "metricas-equipo": "metricas",
@@ -36,7 +37,7 @@ const VALID_PERIODS = new Set<PeriodPreset>(["mensual", "trimestral", "anual", "
 export default async function DashboardPage({
   searchParams,
 }: {
-  searchParams?: { tab?: string; period?: string };
+  searchParams?: { tab?: string; period?: string; reviewStatus?: string; formsPage?: string };
 }) {
   const prof = await requireProfessional();
   // Marketing solo tiene acceso a Contenido: es su pantalla de aterrizaje.
@@ -83,7 +84,7 @@ export default async function DashboardPage({
 
       {tab === "tareas" ? <TareasTabContent prof={prof} /> : null}
       {tab === "metricas" ? <TabMetricasEquipo period={period} /> : null}
-      {tab === "formularios" && canSeeForms ? <TabFormularios professional={prof} /> : null}
+      {tab === "formularios" && canSeeForms ? <TabFormularios professional={prof} filter={parseFormReviewFilter(searchParams?.reviewStatus)} requestedPage={parseFormReviewPage(searchParams?.formsPage)} /> : null}
       {tab === "ventas" ? (
         <TabPlaceholder
           title="Ventas"
